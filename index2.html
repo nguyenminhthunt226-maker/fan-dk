@@ -1,0 +1,4057 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DK Fan Archive | Dplus KIA Full Combined Hub (2017–2027)</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #080d17;
+  --sidebar: #0a101d;
+  --panel: #111b2b;
+  --panel2: #172438;
+  --line: #293b53;
+  --text: #edf4ff;
+  --muted: #9aabc1;
+  --mint: #b8f3dc;
+  --blue: #79a5ff;
+  --gold: #e7c47a;
+  --sky: #38bdf8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 80% 0%, #17253a 0, transparent 35%), var(--bg);
+  color: var(--text);
+  font: 14.5px/1.6 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+.btn {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: .2s;
+  font-size: 13px;
+}
+
+button:hover,
+.btn:hover,
+.btn.active {
+  border-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+.btn.active {
+  background: var(--panel);
+  color: var(--mint);
+  font-weight: 700;
+}
+
+button.primary,
+.btn.primary {
+  background: var(--mint);
+  color: #092018;
+  border-color: var(--mint);
+  font-weight: 700;
+}
+
+/* TOP HORIZONTAL HEADER + DROPDOWNS */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #080d17f2;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1340px;
+  margin: auto;
+  min-height: 64px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+}
+
+.mark {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: #081b16;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: .15s;
+  white-space: nowrap;
+}
+
+.nav-link .caret {
+  font-size: 10px;
+  opacity: .75;
+  transition: transform .2s;
+}
+
+.nav-item:hover .nav-link,
+.nav-link.active {
+  background: var(--panel2);
+  color: var(--mint);
+}
+
+.nav-item:hover .caret {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 245px;
+  background: #0e1726;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.nav-item:last-child .dropdown-menu,
+.nav-item:nth-last-child(2) .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+.nav-item:hover .dropdown-menu,
+.nav-item.open .dropdown-menu {
+  display: flex;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
+}
+
+.dropdown-menu a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: .15s;
+}
+
+.dropdown-menu a strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dropdown-menu a small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a.sub-active {
+  background: var(--panel2);
+}
+
+.dropdown-menu a:hover strong,
+.dropdown-menu a.sub-active strong {
+  color: var(--mint);
+}
+
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+}
+
+/* MAIN CONTAINER */
+main {
+  max-width: 1340px;
+  margin: auto;
+  padding: 26px 20px 70px;
+  min-width: 0;
+}
+
+.page-head {
+  padding: 6px 0 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 8px 0 6px;
+}
+
+.page-head p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 780px;
+}
+
+.eyebrow {
+  color: var(--mint);
+  font-size: 11.5px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.panel {
+  background: linear-gradient(145deg, var(--panel), #0e1725);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.muted, small {
+  color: var(--muted);
+}
+
+.roster-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roster,
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.player {
+  padding: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: .2s;
+}
+
+.player:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.player-avatar {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #0d1624;
+  display: block;
+}
+
+.player .role {
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+}
+
+.player h3 {
+  font-size: 17px;
+  margin: 3px 0 2px;
+}
+
+.player p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.champ-chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.champ-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(8, 13, 23, 0.72);
+  border: 1px solid #293b53aa;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.champ-chip img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0e1828;
+  overflow: hidden;
+}
+
+.card-thumb.portrait-thumb {
+  aspect-ratio: 4/3;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8, 13, 23, 0.35) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(8, 13, 23, 0.88);
+  border: 1px solid var(--line);
+  color: var(--mint);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.card-badge.gold {
+  color: var(--gold);
+  border-color: rgba(231, 196, 122, 0.45);
+}
+
+.card-body {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-size: 13px;
+  flex: 1;
+}
+
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-box {
+  background: var(--panel2);
+  border: 1px solid #293b5388;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stat-box strong {
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #293b5366;
+}
+
+.card-actions .btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.btn-saved {
+  background: rgba(184, 243, 220, 0.16) !important;
+  border-color: var(--mint) !important;
+  color: var(--mint) !important;
+  font-weight: 700;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  transition: .2s;
+}
+
+.feed-item:hover {
+  border-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+.feed-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d1624;
+}
+
+.feed-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.feed-info h3 {
+  margin: 3px 0 4px;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.feed-info p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13.5px;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--mint);
+}
+
+.timeline {
+  border-left: 2px solid var(--line);
+  margin: 14px 0 6px 10px;
+  padding-left: 22px;
+}
+
+.event {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.event:last-child {
+  margin-bottom: 0;
+}
+
+.event:before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  background: var(--mint);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #b8f3dc20;
+}
+
+.event time {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event h3 {
+  margin: 4px 0 6px;
+  font-size: 17px;
+}
+
+.event p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.timeline-media {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.timeline-media img {
+  width: 164px;
+  height: 94px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #0d1624;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-media img:hover {
+  transform: translateY(-2px);
+  border-color: var(--mint);
+}
+
+.notice {
+  padding: 13px 16px;
+  border-left: 3px solid var(--mint);
+  background: #b8f3dc0d;
+  color: var(--muted);
+  border-radius: 0 9px 9px 0;
+  font-size: 13.5px;
+}
+
+.library-box {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  background: rgba(17, 27, 43, 0.5);
+  margin-bottom: 14px;
+}
+
+.collection,
+.playlist-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+dialog#playlist-dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  max-width: 460px;
+  width: 92%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+dialog#playlist-dialog::backdrop {
+  background: rgba(8, 13, 23, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+dialog#playlist-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+dialog#playlist-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+dialog#playlist-dialog input {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 9px;
+  outline: none;
+}
+
+dialog#playlist-dialog input:focus {
+  border-color: var(--mint);
+}
+
+#playlist-preview {
+  margin-top: 10px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0d1624;
+  aspect-ratio: 16 / 9;
+}
+
+#playlist-preview[hidden] {
+  display: none;
+}
+
+#playlist-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hero-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.pill-mint {
+  background: var(--mint);
+  color: #081b16;
+}
+
+.pill-gold {
+  background: rgba(231, 196, 122, 0.15);
+  border: 1px solid rgba(231, 196, 122, 0.45);
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d1523;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.data-table thead {
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #293b5366;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(184, 243, 220, 0.04);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.row-highlight {
+  background: rgba(231, 196, 122, 0.07);
+}
+
+.year-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 12px;
+  background: var(--panel2);
+  color: var(--mint);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.year-badge.gold {
+  background: rgba(231, 196, 122, 0.18);
+  color: var(--gold);
+  border-color: rgba(231, 196, 122, 0.45);
+}
+
+.trophy-card {
+  background: linear-gradient(145deg, var(--panel2), #0f1827);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  transition: .2s;
+}
+
+.trophy-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.trophy-card.gold-border {
+  border-color: rgba(231, 196, 122, 0.5);
+  background: linear-gradient(145deg, rgba(231, 196, 122, 0.12), #0f1827);
+}
+
+.trophy-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trophy-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 14, 22, 0.45), transparent 55%);
+  pointer-events: none;
+}
+
+.trophy-media img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.trophy-card:hover .trophy-media img {
+  transform: scale(1.04);
+}
+
+.trophy-collage-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.trophy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.trophy-body h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.trophy-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.trophy-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.trophy-rank {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--mint);
+  color: #081b16;
+}
+
+.trophy-rank.gold {
+  background: var(--gold);
+  color: #1f1603;
+}
+
+.trophy-rank.silver {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.subtab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subtab-pane {
+  display: none;
+}
+
+.subtab-pane.active-subtab {
+  display: block;
+}
+
+.partners-beyond {
+  background: linear-gradient(135deg, rgba(184, 243, 220, 0.08), rgba(14, 23, 37, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 26px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.partners-beyond h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.partners-beyond p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 660px;
+  font-size: 13.5px;
+}
+
+.partners-grid-official {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.partner-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: .2s;
+}
+
+.partner-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.partner-card-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #090b0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.partner-card-visual img,
+.partner-card-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.partner-card-footer {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #293b5366;
+  background: var(--panel2);
+}
+
+.partner-card-footer strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.partner-card-footer span {
+  font-size: 11px;
+  color: var(--mint);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.partners-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.partner-mini {
+  background: #0a0d12;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  transition: .15s;
+}
+
+.partner-mini:hover {
+  border-color: var(--mint);
+}
+
+.partner-mini strong {
+  font-size: 13px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.partner-mini small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.site-footer {
+  background: var(--sidebar);
+  border-top: 1px solid var(--line);
+  padding: 42px 24px 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  max-width: 1340px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr 1.15fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand p {
+  margin: 12px 0 14px;
+  max-width: 360px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.footer-org-meta {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.footer-col h4 {
+  color: var(--text);
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col a {
+  color: var(--muted);
+  transition: .15s;
+}
+
+.footer-col a:hover {
+  color: var(--mint);
+}
+
+.footer-bottom {
+  max-width: 1340px;
+  margin: auto;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.dk-marquee-section {
+  margin-bottom: 22px;
+}
+
+.dk-marquee-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.dk-marquee-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dk-marquee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+.dk-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--panel), #0e1725);
+  border: 1px solid var(--line);
+  padding: 14px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.dk-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: dkBannerScroll 34s linear infinite;
+}
+
+.dk-marquee-viewport:hover .dk-marquee-track {
+  animation-play-state: paused;
+}
+
+.dk-banner-slide {
+  position: relative;
+  width: 310px;
+  height: 174px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.dk-banner-slide:hover {
+  transform: translateY(-3px);
+  border-color: var(--mint);
+}
+
+.dk-banner-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: brightness(0.92);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.dk-banner-slide:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+.dk-banner-caption {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 13, 23, 0.92) 8%, rgba(8, 13, 23, 0.05) 65%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.dk-banner-tag {
+  align-self: flex-start;
+  background: rgba(184, 243, 220, 0.16);
+  color: var(--mint);
+  border: 1px solid rgba(184, 243, 220, 0.38);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+}
+
+.dk-banner-caption h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dk-banner-caption small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+@keyframes dkBannerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+
+.dk-full-banner {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #0d1624;
+}
+
+.dk-full-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: brightness(0.75);
+  transition: transform 0.6s ease;
+}
+
+.dk-full-banner:hover img {
+  transform: scale(1.03);
+}
+
+.dk-full-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(8, 13, 23, 0.25) 0%, rgba(8, 13, 23, 0.8) 100%);
+  pointer-events: none;
+}
+
+.dk-full-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+  max-width: 780px;
+}
+
+.dk-full-banner-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.dk-full-banner-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.08;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+}
+
+.dk-full-banner-sub {
+  margin: 10px auto 0;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  max-width: 620px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.dk-overview-wide-banner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: #0d1624;
+}
+
+.dk-overview-wide-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0.75);
+  transition: transform 0.65s ease;
+}
+
+.dk-overview-wide-banner:hover img {
+  transform: scale(1.03);
+}
+
+.dk-overview-wide-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8, 13, 23, 0.35) 0%, rgba(8, 13, 23, 0.82) 100%);
+  pointer-events: none;
+}
+
+.dk-overview-wide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dk-overview-wide-title {
+  margin: 8px 0 12px;
+  font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.05;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+}
+
+.spa-view {
+  display: none;
+  animation: fadeInView 0.2s ease;
+}
+.spa-view.active-view {
+  display: block;
+}
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1120px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .navlinks {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    margin-top: 6px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    background: #0b121f;
+    margin: 4px 0 6px 12px;
+  }
+
+  .nav-item::after {
+    display: none;
+  }
+
+  .grid-4,
+  .partners-grid-official {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partners-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .roster,
+  .grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .dk-full-banner {
+    height: 220px;
+  }
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px 15px 50px;
+  }
+
+  .dk-overview-wide-banner {
+    min-height: 300px;
+    padding: 30px 16px;
+  }
+
+  .grid,
+  .grid-4,
+  .grid-5,
+  .roster,
+  .partners-grid-official,
+  .footer-inner,
+  .collection,
+  .playlist-items {
+    grid-template-columns: 1fr;
+  }
+
+  .partners-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feed-item {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#view-overview" data-nav-view="overview" class="brand">
+        <span class="mark">DK</span>
+        <span>DK FAN ARCHIVE</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Menu">☰ Danh mục</button>
+      <nav class="navlinks">
+        <div class="nav-item">
+          <a href="#view-overview" data-nav-view="overview" class="nav-link active">Overview <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#team-roster" data-nav-view="overview" data-scroll-target="team-roster"><strong>2027 Roster &amp; Meta Roles</strong><small>Đội hình chính thức &amp; bể tướng tủ LMHT</small></a>
+            <a href="#worlds-skins" data-nav-view="overview" data-scroll-target="worlds-skins"><strong>Trang phục CKTG 2020</strong><small>Bộ 5 skin vinh danh DWG tại LMHT</small></a>
+            <a href="#lol-tactics" data-nav-view="overview" data-scroll-target="lol-tactics"><strong>Chiến thuật &amp; Synergy 2027</strong><small>Combo tướng &amp; kiểm soát mục tiêu lớn</small></a>
+            <a href="#home-matches-news" data-nav-view="overview" data-scroll-target="home-matches-news"><strong>Tin mới &amp; Trận kinh điển</strong><small>Chuyển nhượng &amp; highlight nổi bật</small></a>
+            <a href="#saved-library" data-nav-view="overview" data-scroll-target="saved-library"><strong>Library (Saved)</strong><small>Kho video &amp; bài đăng đã lưu</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-team" data-nav-view="team" class="nav-link">History (2027–2017) <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#history-chronicle" data-nav-view="team" data-scroll-target="history-chronicle"><strong>Biên niên sử 2027 → 2017</strong><small>Từ Dplus KIA trở về DAMWON Gaming</small></a>
+            <a href="#yearly-rosters" data-nav-view="team" data-scroll-target="yearly-rosters"><strong>Đội hình từng năm (2027–2018)</strong><small>Bảng tra cứu đầy đủ 10 mùa giải</small></a>
+            <a href="#trophy-cabinet" data-nav-view="team" data-scroll-target="trophy-cabinet"><strong>Bảng vàng thành tích</strong><small>MSI/CKTG 2021, CKTG 2020, 3x LCK, Rift Rivals</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-player" data-nav-view="player" class="nav-link">Players &amp; Alumni <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#view-player" data-nav-view="player" data-player-subtab="lck-2027"><strong>Đội hình LCK &amp; HLV (2027)</strong><small>5 tuyển thủ chính thức &amp; Ban huấn luyện (cvMax)</small></a>
+            <a href="#view-player" data-nav-view="player" data-player-subtab="alumni"><strong>Cựu tuyển thủ &amp; HLV tiền nhiệm</strong><small>BeryL, Lucid, Siwoo, Canyon, Nuguri, Deft...</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-match" data-nav-view="match" class="nav-link">Seasons <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#tournaments" data-nav-view="match" data-scroll-target="tournaments"><strong>Hệ thống giải đấu LMHT</strong><small>LCK, First Stand, MSI &amp; Worlds</small></a>
+            <a href="#official-matches" data-nav-view="match" data-scroll-target="official-matches"><strong>Kho trận đấu theo năm</strong><small>Highlight 2026 → 2020 mới nhất trước</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-news" data-nav-view="news" class="nav-link">Updates <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#view-news" data-nav-view="news"><strong>Official X Updates</strong><small>Thông báo chuyển nhượng 2026–2027 (Mới nhất)</small></a>
+            <a href="#image-archive" data-nav-view="news" data-scroll-target="image-archive"><strong>Image Archive</strong><small>Thư viện ảnh chính thức từ X</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-gallery" data-nav-view="gallery" class="nav-link">Videos <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#view-gallery" data-nav-view="gallery"><strong>All Videos</strong><small>Toàn bộ video &amp; vlog hậu trường</small></a>
+            <a href="#popular" data-nav-view="gallery" data-scroll-target="popular"><strong>Latest &amp; Popular Videos</strong><small>Sắp xếp từ mới nhất trước</small></a>
+            <a href="#saved-library" data-nav-view="overview" data-scroll-target="saved-library"><strong>Saved Bookmarks</strong><small>Danh sách video bạn đã lưu</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#view-partners" data-nav-view="partners" class="nav-link">Partners <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#view-partners" data-nav-view="partners" data-scroll-target="partners-main"><strong>12 Official Partners</strong><small>Kia, Logitech G, Photoism, SOOP, Crocs...</small></a>
+            <a href="#view-partners" data-nav-view="partners" data-scroll-target="brand-identity"><strong>About Dplus KIA</strong><small>Nhận diện thương hiệu &amp; MD Shop</small></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: OVERVIEW                                                      -->
+    <!-- ===================================================================== -->
+    <div id="view-overview" class="spa-view active-view">
+      <section class="dk-overview-wide-banner">
+        <img src="dk.jpg" alt="Dplus KIA League of Legends" onerror="this.style.display='none';">
+        <div class="dk-overview-wide-content">
+          <div class="hero-badges" style="justify-content: center;">
+            <span class="hero-pill pill-mint">LEAGUE OF LEGENDS • LCK &amp; LCK CL</span>
+            <span class="hero-pill pill-gold">LAST UPDATE: 27/11/2026 • ROSTER 2027</span>
+          </div>
+          <h1 class="dk-overview-wide-title">DPLUS KIA ARCHIVE</h1>
+        </div>
+      </section>
+
+      <section class="dk-marquee-section" aria-label="Banner khoảnh khắc Dplus KIA LMHT">
+        <div class="dk-marquee-head">
+          <div class="dk-marquee-title">
+            <span class="dk-marquee-dot"></span>
+            <span>KHOẢNH KHẮC LMHT DPLUS KIA (MỚI NHẤT • 2027 → 2020)</span>
+          </div>
+        </div>
+
+        <div class="dk-marquee-viewport">
+          <div class="dk-marquee-track" id="dkMarqueeTrack">
+            <div class="dk-banner-slide">
+              <img src="images/banner-04.jpg" alt="Dplus KIA 2027 Super Team" loading="lazy">
+              <div class="dk-banner-caption">
+                <span class="dk-banner-tag">2027 ROSTER • NEWEST</span>
+                <h4>Doran • Kanavi • ShowMaker • Smash • Delight</h4>
+                <small>Đội hình Super Team dưới trướng HLV cvMax</small>
+              </div>
+            </div>
+
+            <div class="dk-banner-slide">
+              <img src="9th.jpg" alt="ShowMaker 9th Anniversary" loading="lazy">
+              <div class="dk-banner-caption">
+                <span class="dk-banner-tag">27/11/2026 • CAPTAIN</span>
+                <h4>ShowMaker — Biểu Tượng Bất Diệt Của DK</h4>
+                <small>Kỷ niệm 9 năm gắn bó cùng mái nhà DAMWON / DK</small>
+              </div>
+            </div>
+
+            <div class="dk-banner-slide">
+              <img src="images/banner-05.jpg" alt="Dplus KIA Challengers LCK CL" loading="lazy">
+              <div class="dk-banner-caption">
+                <span class="dk-banner-tag">LCK CL • ACADEMY</span>
+                <h4>Lò Đào Tạo Trẻ Dplus KIA Challengers</h4>
+                <small>Sản sinh Lucid, Siwoo, Thanatos, Saint, Bible</small>
+              </div>
+            </div>
+
+            <div class="dk-banner-slide">
+              <img src="2021lck.jpg" alt="Hat-trick LCK 2020-2021" loading="lazy">
+              <div class="dk-banner-caption">
+                <span class="dk-banner-tag">2020 – 2021</span>
+                <h4>Cú Hat-trick Vô Địch LCK Liên Tiếp</h4>
+                <small>LCK Hè 2020 • Xuân 2021 • Hè 2021</small>
+              </div>
+            </div>
+
+            <div class="dk-banner-slide">
+              <img src="dwgsn.jpg" alt="CKTG 2020 Champions" loading="lazy">
+              <div class="dk-banner-caption">
+                <span class="dk-banner-tag">WORLDS 2020</span>
+                <h4>Nhà Vô Địch Chung Kết Thế Giới 2020</h4>
+                <small>Thắng Suning 3–1 tại Thượng Hải • Canyon Finals MVP</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="team-roster">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">DPLUS KIA OFFICIAL LINEUP • LCK 2027</span>
+            <h2 style="font-size: 24px; margin-top: 4px;">Đội hình chính thức 2027 &amp; Bể tướng tủ LMHT</h2>
+          </div>
+          <a href="#view-player" data-nav-view="player" class="btn primary">Xem đầy đủ hồ sơ &amp; HLV →</a>
+        </div>
+
+        <div class="roster">
+          <div class="player">
+            <img class="player-avatar" src="doran.jpg" alt="Doran" onerror="this.style.display='none';">
+            <span class="role">TOP • ĐƯỜNG TRÊN</span>
+            <h3>Doran</h3>
+            <p>Choi Hyeon-joon (최현준)</p>
+            <div class="champ-chips">
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Jax.png" alt="Jax" onerror="this.remove();">Jax</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Aatrox.png" alt="Aatrox" onerror="this.remove();">Aatrox</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Gnar.png" alt="Gnar" onerror="this.remove();">Gnar</span>
+            </div>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="kanavi.jpg" alt="Kanavi" onerror="this.style.display='none';">
+            <span class="role">JGL • ĐI RỪNG</span>
+            <h3>Kanavi</h3>
+            <p>Seo Jin-hyeok (서진혁)</p>
+            <div class="champ-chips">
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/LeeSin.png" alt="Lee Sin" onerror="this.remove();">Lee Sin</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Viego.png" alt="Viego" onerror="this.remove();">Viego</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Nidalee.png" alt="Nidalee" onerror="this.remove();">Nidalee</span>
+            </div>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="showmarker.jpg" alt="ShowMaker" onerror="this.style.display='none';">
+            <span class="role">MID • ĐỘI TRƯỞNG</span>
+            <h3>ShowMaker</h3>
+            <p>Heo Su (허수)</p>
+            <div class="champ-chips">
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Syndra.png" alt="Syndra" onerror="this.remove();">Syndra</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Orianna.png" alt="Orianna" onerror="this.remove();">Orianna</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/TwistedFate.png" alt="Twisted Fate" onerror="this.remove();">Twisted Fate</span>
+            </div>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="smash.jpg" alt="Smash" onerror="this.style.display='none';">
+            <span class="role">BOT • XẠ THỦ</span>
+            <h3>Smash</h3>
+            <p>Sin Geum-jae (신금재)</p>
+            <div class="champ-chips">
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Kaisa.png" alt="Kai'Sa" onerror="this.remove();">Kai'Sa</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Zeri.png" alt="Zeri" onerror="this.remove();">Zeri</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Ezreal.png" alt="Ezreal" onerror="this.remove();">Ezreal</span>
+            </div>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="delight.jpg" alt="Delight" onerror="this.style.display='none';">
+            <span class="role">SUP • HỖ TRỢ</span>
+            <h3>Delight</h3>
+            <p>Yoo Hwan-joong (유환중)</p>
+            <div class="champ-chips">
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Rakan.png" alt="Rakan" onerror="this.remove();">Rakan</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Alistar.png" alt="Alistar" onerror="this.remove();">Alistar</span>
+              <span class="champ-chip"><img src="https://ddragon.leagueoflegends.com/cdn/14.4.1/img/champion/Leona.png" alt="Leona" onerror="this.remove();">Leona</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="roster-meta">
+          <span>Ban huấn luyện: <strong>cvMax (HLV Trưởng)</strong> &amp; <strong>PoohManDu</strong> • Đội trẻ: <strong>Dplus KIA Challengers (LCK CL)</strong></span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="#view-team" data-nav-view="team" data-scroll-target="yearly-rosters" class="btn">Bảng đội hình 2027–2018</a>
+            <a href="#view-player" data-nav-view="player" data-player-subtab="alumni" class="btn">Xem cựu tuyển thủ &amp; HLV</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="worlds-skins">
+        <div class="section-head">
+          <div>
+            <span class="tag" style="color: var(--gold);">WORLDS 2020 CHAMPION SKINS • LMHT</span>
+            <h2 style="margin-top: 4px;">Bộ 5 Trang Phục Vinh Danh Nhà Vô Địch CKTG 2020 (DWG)</h2>
+          </div>
+          <span class="year-badge gold">★ Ra mắt 2021 • Dấu ấn Thượng Hải</span>
+        </div>
+
+        <div class="grid-5">
+          <div class="card">
+            <div class="card-thumb">
+              <img src="kennen.webp" alt="DWG Kennen" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kennen_23.jpg';">
+              <span class="card-badge gold">TOP • NUGURI</span>
+            </div>
+            <div class="card-body">
+              <h3>DWG Kennen</h3>
+              <p>Tướng tủ giao tranh tổng cùng Bão Sấm Sét trứ danh của Nuguri tại CKTG 2020.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="nidalee.webp" alt="DWG Nidalee" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nidalee_25.jpg';">
+              <span class="card-badge gold">JGL • CANYON</span>
+            </div>
+            <div class="card-body">
+              <h3>DWG Nidalee</h3>
+              <p>Lựa chọn rừng áp đảo giúp Canyon giành danh hiệu Finals MVP với tỷ lệ thắng ấn tượng.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="tf.webp" alt="DWG Twisted Fate" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TwistedFate_15.jpg';">
+              <span class="card-badge gold">MID • SHOWMAKER</span>
+            </div>
+            <div class="card-body">
+              <h3>DWG Twisted Fate</h3>
+              <p>Biểu tượng kiểm soát bản đồ bằng Định Mệnh của đội trưởng ShowMaker.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="jhin.jpg" alt="DWG Jhin" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_23.jpg';">
+              <span class="card-badge gold">BOT • GHOST</span>
+            </div>
+            <div class="card-body">
+              <h3>DWG Jhin</h3>
+              <p>Xạ thủ cánh yếu tạo đột biến với Sân Khấu Tử Thần chuẩn xác của Ghost.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="leona.webp" alt="DWG Leona" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Leona_24.jpg';">
+              <span class="card-badge gold">SUP • BERYL</span>
+            </div>
+            <div class="card-body">
+              <h3>DWG Leona</h3>
+              <p>Lựa chọn mở giao tranh cứng cỏi mang đậm dấu ấn macro của hỗ trợ BeryL.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="lol-tactics">
+        <div class="section-head">
+          <div>
+            <span class="tag">SUMMONER'S RIFT • LCK 2027 PLAYBOOK</span>
+            <h2 style="margin-top: 4px;">Synergy đội hình Dplus KIA 2027</h2>
+          </div>
+          <a href="#view-player" data-nav-view="player" class="btn">Chi tiết chỉ số tuyển thủ →</a>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg" alt="Lee Sin Jungle Roam" onerror="this.onerror=null;this.src='kanavi.jpg';">
+              <span class="card-badge">JGL × SUP</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Nhịp độ đầu trận • Kiểm soát sông</div>
+              <h3>Trục cướp rừng &amp; Roam Kanavi – Delight</h3>
+              <p>Bộ đôi rừng và hỗ trợ mới của DK giúp tạo áp lực tầm nhìn và bắt lẻ sớm quanh Hang Sâu &amp; Rồng.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Orianna_0.jpg" alt="Orianna Mid Control" onerror="this.onerror=null;this.src='smk.jpg';">
+              <span class="card-badge">TOP × MID</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Đẩy lẻ &amp; Đảo cánh • Dịch Chuyển</div>
+              <h3>Gọng kìm Doran – ShowMaker</h3>
+              <p>ShowMaker là đường giữa thường xuyên có ưu thế đi đường giúp giải phóng Doran đánh Jax, Aatrox hoặc Gnar áp đảo cánh đơn.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kaisa_0.jpg" alt="Kai'Sa Late Game Carry" onerror="this.onerror=null;this.src='smash.jpg';">
+              <span class="card-badge">LATE-GAME CORE</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Sát thương chủ lực • Giao tranh tổng</div>
+              <h3>Bảo hiểm cuối trận mang tên Smash</h3>
+              <p>FMVP EWC có thể chơi ở thế vừa cánh yếu vừa có thể carry chỉ cần bảo kê được thì sẽ là nguồn sát thương dồi dào trong giao tranh.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb">
+              <img src="cvmax.webp" alt="HLV cvMax" loading="lazy" onerror="this.style.display='none';">
+              <span class="card-badge gold">MACRO • HEAD COACH</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">HLV tận tâm • Chiến lược Cấm/Chọn</div>
+              <h3>HLV cvMax</h3>
+              <p>Ban pick và đưa ra các đội hình tốt nhất trong một ván game giúp các tuyển thủ có ưu thế ở những con tướng thuận tay hay out banpick đối thủ với các lựa chọn tốt hơn.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2" id="home-matches-news" style="margin-bottom: 22px;">
+        <section class="panel" style="margin-bottom: 0;">
+          <div class="section-head">
+            <div>
+              <span class="tag">OFFICIAL X UPDATES • LAST UPDATE</span>
+              <h2 style="margin-top: 2px;">Tin tức &amp; Chuyển nhượng 2027</h2>
+            </div>
+            <a href="#view-news" data-nav-view="news" class="btn">Xem kho tin →</a>
+          </div>
+
+          <div class="feed-list">
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="9th.jpg" alt="ShowMaker 9th Anniversary" loading="lazy"></div>
+              <div class="feed-info">
+                <span class="tag" style="color: var(--gold);">27/11/2026 • ANNIVERSARY</span>
+                <h3>Kỷ niệm 9 năm debut của ShowMaker</h3>
+                <p>Hành trình từ thực tập sinh DAMWON đến biểu tượng bất diệt của Dplus KIA.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="delight.jpg" alt="Delight Join" loading="lazy"></div>
+              <div class="feed-info">
+                <span class="tag">23/11/2026 • ROSTER</span>
+                <h3>Delight (유환중) chính thức gia nhập</h3>
+                <p>Mảnh ghép hỗ trợ mở giao tranh hoàn thiện bộ khung Super Team 2027.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="kanavi.jpg" alt="Kanavi Join" loading="lazy"></div>
+              <div class="feed-info">
+                <span class="tag">20/11/2026 • ROSTER</span>
+                <h3>Chào mừng người đi rừng Kanavi</h3>
+                <p>Bổ sung ngôi sao đi rừng giàu kinh nghiệm quốc tế cho mùa giải LCK mới.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="doran.jpg" alt="Doran Join" loading="lazy"></div>
+              <div class="feed-info">
+                <span class="tag">20/11/2026 • ROSTER</span>
+                <h3>Doran &amp; HLV trưởng cvMax tái hợp tại DK</h3>
+                <p>Bộ đôi từng làm nên nhiều dấu ấn chiến thuật hứa hẹn bùng nổ tại LCK 2027.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-bottom: 0;">
+          <div class="section-head">
+            <div>
+              <span class="tag">CLASSIC MATCHES • MỚI NHẤT TRƯỚC</span>
+              <h2 style="margin-top: 2px;">Trận đấu kinh điển</h2>
+            </div>
+            <a href="#view-match" data-nav-view="match" class="btn">Tất cả trận đấu →</a>
+          </div>
+
+          <div class="feed-list">
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viego_0.jpg" alt="T1 vs DK 2026" onerror="this.onerror=null;this.src='images/match-2026-t1.jpg';"></div>
+              <div class="feed-info">
+                <span class="tag">LCK CUP 2026 • PLAYOFFS</span>
+                <h3>T1 vs DK | Lower Bracket Round 3</h3>
+                <p>Những pha giao tranh tổng mãn nhãn ở giai đoạn mở màn mùa giải 2026.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kayn_0.jpg" alt="DK vs Gen.G Worlds 2022" onerror="this.onerror=null;this.src='images/match-2022-worlds.jpg';"></div>
+              <div class="feed-info">
+                <span class="tag">CKTG 2022 • TỨ KẾT BO5</span>
+                <h3>DK 2–3 Gen.G | Siêu kinh điển 5 ván</h3>
+                <p>Màn rượt đuổi nghẹt thở với Kayn của Canyon tạo nên một trong những loạt trận hay nhất lịch sử.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Syndra_0.jpg" alt="DK vs T1 LCK 2021" onerror="this.onerror=null;this.src='images/match-2021-lck.jpg';"></div>
+              <div class="feed-info">
+                <span class="tag">LCK MÙA HÈ 2021 • CHUNG KẾT</span>
+                <h3>DK 3–1 T1 | Hoàn tất cú Hat-trick LCK</h3>
+                <p>ShowMaker và Khan tỏa sáng rực rỡ giúp DWG KIA bảo vệ thành công ngôi vương.</p>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <div class="feed-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TwistedFate_15.jpg" alt="DWG vs SN Worlds 2020" onerror="this.onerror=null;this.src='images/match-2020-worlds.jpg';"></div>
+              <div class="feed-info">
+                <span class="tag" style="color: var(--gold);">CKTG 2020 • CHUNG KẾT</span>
+                <h3>DWG 3–1 Suning | Thượng Hải 2020</h3>
+                <p>Bản lĩnh tập thể DWG lên ngôi vô địch thế giới; Canyon giành Finals MVP.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" id="home-legends-lckcl">
+        <div class="section-head">
+          <div>
+            <span class="tag">LEGENDS &amp; CHALLENGERS SPOTLIGHT</span>
+            <h2 style="margin-top: 4px;">Huyền thoại DWG/DK &amp; Thế hệ kế cận</h2>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="#view-player" data-nav-view="player" data-player-subtab="alumni" class="btn primary">Tất cả cựu tuyển thủ →</a>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="player">
+            <img class="player-avatar" src="lcsw.jpg" alt="Lucid & Siwoo" onerror="this.style.display='none';">
+            <span class="role">2024–2026 • ACADEMY GRADUATES</span>
+            <h3>Lucid &amp; Siwoo</h3>
+            <p>Tài năng vàng từ DK Challengers</p>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="beryl.jpg" alt="BeryL" onerror="this.style.display='none';">
+            <span class="role" style="color: var(--gold);">2025–2026 • SUP</span>
+            <h3>BeryL</h3>
+            <p>Vô địch CKTG 2020 • Bộ não macro</p>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="canyon.jpg" alt="Canyon" onerror="this.style.display='none';">
+            <span class="role" style="color: var(--gold);">2018–2023 • JGL</span>
+            <h3>Canyon</h3>
+            <p>Finals MVP CKTG 2020 • 3x LCK</p>
+          </div>
+          <div class="player">
+            <img class="player-avatar" src="nuguri.jpg" alt="Nuguri" onerror="this.style.display='none';">
+            <span class="role" style="color: var(--gold);">2017–2022 • TOP</span>
+            <h3>Nuguri</h3>
+            <p>Vô địch CKTG 2020 • Thăng hạng LCK</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="playlist">
+        <div class="section-head">
+          <div>
+            <span class="tag">YOUTUBE PLAYLISTS &amp; LINKS</span>
+            <h2>유튜브 재생목록</h2>
+          </div>
+          <button id="open-playlist" type="button" class="primary">＋ 링크로 추가</button>
+        </div>
+        <div id="collections" class="collection">
+          <a href="https://www.youtube.com/watch?v=1jlZFymdEjI" target="_blank" rel="noopener" class="card">
+            <div class="card-thumb">
+              <img src="images/playlist-01.jpg" alt="Worlds 2026 인터뷰" loading="lazy">
+              <span class="card-badge">LATEST • 2026–2027</span>
+            </div>
+            <div class="card-body">
+              <h3>2026 Worlds 인터뷰</h3>
+              <span class="muted"><small>Dplus KIA • Official YouTube</small></span>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/watch?v=eXx3B3BZUHw" target="_blank" rel="noopener" class="card">
+            <div class="card-thumb">
+              <img src="images/playlist-03.jpg" alt="2026 THE MOMENT" loading="lazy">
+              <span class="card-badge">THE MOMENT</span>
+            </div>
+            <div class="card-body">
+              <h3>2026 THE MOMENT</h3>
+              <span class="muted"><small>Dplus KIA • Official</small></span>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/watch?v=eqdjr9d6rWs" target="_blank" rel="noopener" class="card">
+            <div class="card-thumb">
+              <img src="images/playlist-02.jpg" alt="2026 정규시즌 인터뷰" loading="lazy">
+              <span class="card-badge">INTERVIEWS</span>
+            </div>
+            <div class="card-body">
+              <h3>2026 정규시즌 인터뷰</h3>
+              <span class="muted"><small>Dplus KIA • Official</small></span>
+            </div>
+          </a>
+        </div>
+        <div id="playlist-detail" hidden>
+          <div class="section-head">
+            <h2 id="playlist-title"></h2>
+            <button id="close-playlist" type="button">목록 닫기</button>
+          </div>
+          <div id="playlist-actions" class="actions playlist-open"></div>
+          <p id="playlist-status" role="status"></p>
+          <div id="playlist-items" class="playlist-items"></div>
+        </div>
+      </section>
+
+      <dialog id="playlist-dialog">
+        <form id="playlist-form">
+          <h2>유튜브 링크 추가</h2>
+          <label>유튜브 영상 또는 재생목록 주소
+            <input id="playlist-url" type="url" placeholder="https://www.youtube.com/watch?v=… hoặc https://www.youtube.com/playlist?list=…" required>
+          </label>
+          <div id="playlist-preview" hidden>
+            <img id="playlist-preview-img" alt="Xem trước thumbnail video">
+          </div>
+          <p id="playlist-error" role="alert" style="color: #f87171; font-size: 12.5px; margin: 6px 0;"></p>
+          <div class="actions">
+            <button type="button" data-close>닫기</button>
+            <button id="add-playlist" type="submit" class="primary">추가</button>
+          </div>
+        </form>
+      </dialog>
+
+      <section class="panel" id="saved-library">
+        <div class="section-head">
+          <div>
+            <span class="tag">SAVED &amp; BOOKMARKS</span>
+            <h2>Library</h2>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="#view-gallery" data-nav-view="gallery" class="btn">+ Browse videos to save</a>
+            <a href="#view-news" data-nav-view="news" class="btn">+ Browse updates</a>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="savedSearchInput" placeholder="Search saved items...">
+        </div>
+
+        <div class="library-box">
+          <h3 style="margin: 0 0 6px; font-size: 16px;">My playlist &amp; Saved items</h3>
+          <p class="muted" style="margin: 0 0 14px; font-size: 13px;">Add videos, player cards, or official X posts to your saved archive from their cards.</p>
+          <div id="savedItemsList" class="grid"></div>
+        </div>
+      </section>
+
+      <section class="dk-full-banner" style="margin-bottom: 14px;">
+        <img src="partner.jpeg" alt="Dplus KIA Walkout Banner" onerror="this.style.display='none';">
+        <div class="dk-full-banner-content">
+          <span class="dk-full-banner-eyebrow">DPLUS KIA OFFICIAL • BEYOND THE GAME</span>
+          <h2 class="dk-full-banner-title">PARTNERS &amp; LEGACY</h2>
+          <p class="dk-full-banner-sub">12 thương hiệu chính thức đồng hành cùng Dplus KIA chinh phục đấu trường LCK &amp; CKTG</p>
+          <div style="margin-top: 14px;">
+            <a href="#view-partners" data-nav-view="partners" class="btn primary">Xem đầy đủ 12 Partners ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head" style="margin-bottom: 6px;">
+          <div>
+            <span class="tag">OFFICIAL SPONSORS (12)</span>
+            <h2>브랜드와 팬이 만나는 지점 — Dplus KIA Partners</h2>
+          </div>
+          <a href="#view-partners" data-nav-view="partners" class="btn">Xem chi tiết đối tác →</a>
+        </div>
+        <div class="partners-strip">
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>Kia</strong><small>Title Sponsor</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>logitechG</strong><small>Gaming Gear</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>photoism</strong><small>Photo Booth</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>Nutri D-DAY</strong><small>Health</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>SOOP</strong><small>Streaming</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>AndaSeat</strong><small>Gaming Chair</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>crocs</strong><small>Footwear</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>NEW ERA</strong><small>Apparel &amp; Cap</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>Montbest</strong><small>Beverage</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>DEGREVE</strong><small>Lifestyle</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>b.stage</strong><small>Fan Platform</small></a>
+          <a href="#view-partners" data-nav-view="partners" class="partner-mini"><strong>Uptempo Global</strong><small>Global Partner</small></a>
+        </div>
+      </section>
+
+      <section class="panel" id="official-channels">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="tag">OFFICIAL</span>
+            <h2>Official channels</h2>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">YouTube</a>
+          <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X (Twitter)</a>
+          <a href="https://www.instagram.com/dpluskia.lol/" target="_blank" rel="noopener" class="btn">Instagram</a>
+          <a href="https://dpluskia.gg/socials" target="_blank" rel="noopener" class="btn">dpluskia.gg/socials</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: HISTORY, YEARLY ROSTERS (2027 → 2017) & TROPHY CABINET        -->
+    <!-- ===================================================================== -->
+    <div id="view-team" class="spa-view">
+      <section class="dk-full-banner">
+        <img src="damwon.webp" alt="Dplus KIA History Banner" onerror="this.style.display='none';">
+        <div class="dk-full-banner-content">
+          <span class="dk-full-banner-eyebrow">CHRONICLE • LAST UPDATE: 2027 → 2017</span>
+          <h1 class="dk-full-banner-title">HISTORY &amp; ROSTERS</h1>
+          <p class="dk-full-banner-sub">Hành trình từ kỷ nguyên 2027 nhìn lại nguồn cội DAMWON Gaming qua 10 mùa giải Liên Minh Huyền Thoại</p>
+        </div>
+      </section>
+
+      <section class="panel" id="history-chronicle">
+        <div class="section-head">
+          <div>
+            <span class="tag">CHRONOLOGICAL HISTORY (MỚI NHẤT • 2027 → 2017)</span>
+            <h2 style="margin-top: 4px;">Biên niên sử phát triển</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="event">
+            <time>2027 • SUPER TEAM THẾ HỆ MỚI (CẬP NHẬT MỚI NHẤT)</time>
+            <h3>Doran – Kanavi – ShowMaker – Smash – Delight dưới trướng HLV cvMax</h3>
+            <p>
+              Bước vào mùa giải 2027 (chốt đội hình tháng 11/2026), Dplus KIA tạo nên cú nổ lớn trên thị trường chuyển nhượng khi giữ chân đội trưởng <strong>ShowMaker</strong> (kỷ niệm 9 năm gắn bó) cùng xạ thủ <strong>Smash</strong>, đồng thời chiêu mộ bộ ba ngôi sao hàng đầu <strong>Doran, Kanavi, Delight</strong> và gia hạn với HLV trưởng <strong>cvMax</strong>.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jax_0.jpg" alt="Jax - Doran 2027" onerror="this.style.display='none';">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aatrox_0.jpg" alt="Aatrox - 2027" onerror="this.style.display='none';">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rakan_0.jpg" alt="Rakan - Delight 2027" onerror="this.style.display='none';">
+            </div>
+          </div>
+
+          <div class="event">
+            <time>2023 – 2026 • TÁI ĐỊNH VỊ DPLUS KIA &amp; THẾ HỆ TRẺ CHALLENGERS</time>
+            <h3>Xây dựng bản sắc mới xoay quanh ShowMaker và lứa trẻ Lucid – Siwoo</h3>
+            <p>
+              Từ năm 2023, đội chính thức mang tên <strong>Dplus KIA (DK)</strong>. Giai đoạn này ghi dấu ấn với sự góp mặt của các ngôi sao như <strong>Deft, Canna</strong> (2023), <strong>Kingen, Aiming</strong> (2024), sự trở lại của <strong>BeryL</strong> (2025) và đặc biệt là sự trưởng thành vượt bậc của hai tài năng trẻ từ lò đào tạo LCK CL là <strong>Lucid</strong> và <strong>Siwoo</strong>.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Aphelios_0.jpg" alt="Aphelios - Deft 2023" onerror="this.style.display='none';">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rell_0.jpg" alt="Rell - 2024-2026" onerror="this.style.display='none';">
+            </div>
+          </div>
+
+          <div class="event">
+            <time>2021 – 2022 • KỶ NGUYÊN DWG KIA &amp; HAT-TRICK LCK</time>
+            <h3>Thống trị quốc nội &amp; Hai lần Á quân quốc tế (MSI &amp; CKTG 2021)</h3>
+            <p>
+              Đổi tên thành <strong>DWG KIA</strong> sau khi hợp tác chiến lược cùng tập đoàn KIA, đội chiêu mộ đường trên huyền thoại <strong>Khan</strong> và HLV trưởng <strong>kkOma</strong>, hoàn tất cú hat-trick vô địch LCK liên tiếp (Xuân &amp; Hè 2021), vô địch KeSPA Cup 2021 và chỉ chịu khuất phục sát nút 2–3 ở cả hai trận chung kết MSI 2021 (trước RNG) lẫn CKTG 2021 (trước EDG). Năm 2022 chứng kiến sự tái hợp ngắn ngủi của Nuguri và trận Tứ kết kinh điển 2–3 trước Gen.G.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yone_0.jpg" alt="Yone - 2021 Era" onerror="this.style.display='none';">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sylas_0.jpg" alt="Sylas - 2021-2022" onerror="this.style.display='none';">
+            </div>
+          </div>
+
+          <div class="event">
+            <time>2020 • ĐỈNH CAO THẾ GIỚI TẠI THƯỢNG HẢI</time>
+            <h3>Vô địch LCK Mùa Hè 2020, Vô địch CKTG 2020 &amp; KeSPA Cup 2020</h3>
+            <p>
+              Với sự bổ sung xạ thủ <strong>Ghost</strong> bên cạnh <strong>Nuguri, Canyon, ShowMaker, BeryL</strong> dưới sự dẫn dắt của HLV trưởng <strong>Zefa</strong> và <strong>Daeny</strong>, DWG thống trị LCK Mùa Hè 2020 (thắng DRX 3–0) và đánh bại Suning 3–1 tại Chung kết Thế giới 2020 ở Thượng Hải (Canyon giành Finals MVP), khép lại năm 2020 bằng chiếc cúp KeSPA Cup.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kennen_23.jpg" alt="DWG Worlds 2020" onerror="this.style.display='none';">
+              <img src="nidalee.webp" alt="Canyon Nidalee 2020" loading="lazy" onerror="this.onerror=null;this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nidalee_0.jpg';">
+            </div>
+          </div>
+
+          <div class="event">
+            <time>2019 • TÂN BINH LCK BƯỚC RA THẾ GIỚI</time>
+            <h3>Tứ kết Chung Kết Thế Giới 2019 &amp; Vô địch Rift Rivals</h3>
+            <p>
+              Ngay trong mùa giải đầu tiên góp mặt tại LCK (Xuân &amp; Hè 2019), DAMWON Gaming gây chấn động với lối chơi kỹ năng cá nhân áp đảo, cùng khu vực LCK lên ngôi vô địch <strong>Rift Rivals 2019</strong> và tiến thẳng tới <strong>Tứ kết CKTG 2019</strong> ngay lần đầu tham dự.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Vladimir_0.jpg" alt="Vladimir - Nuguri 2019" onerror="this.style.display='none';">
+            </div>
+          </div>
+
+          <div class="event">
+            <time>2017 – 2018 • KỶ NGUYÊN DAMWON GAMING (CHALLENGERS KOREA)</time>
+            <h3>Thành lập đội tuyển &amp; Thăng hạng LCK</h3>
+            <p>
+              Ra đời ngày 28/05/2017 từ thương hiệu máy tính DAMWON, đội bắt đầu tại giải hạng hai <strong>Challengers Korea</strong>. Năm 2018, đội hoàn thiện bộ khung trẻ <strong>Nuguri – Canyon – ShowMaker</strong>, đạt thành tích hủy diệt 13–1 tại CK Mùa Hè 2018 và đánh bại Team BattleComics 3–1 ở vòng thăng hạng để chính thức giành vé lên chơi tại LCK.
+            </p>
+            <div class="timeline-media">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Camille_0.jpg" alt="Camille - 2018 Promotion" onerror="this.style.display='none';">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akali_0.jpg" alt="Akali - 2018" onerror="this.style.display='none';">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="yearly-rosters">
+        <div class="section-head">
+          <div>
+            <span class="tag">CHRONOLOGICAL LINEUPS (MỚI NHẤT • 2027 → 2018)</span>
+            <h2 style="margin-top: 4px;">Đội hình chính thức qua từng năm</h2>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="muted"><small>Sắp xếp trình tự thời gian:</small></span>
+            <button type="button" class="btn active" id="sortDescBtn" onclick="sortRosterTable('desc')">2027 → 2018 (Mới nhất)</button>
+            <button type="button" class="btn" id="sortAscBtn" onclick="sortRosterTable('asc')">2018 → 2027</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="yearlyRosterTable">
+            <thead>
+              <tr>
+                <th>Năm</th>
+                <th>Tên đội</th>
+                <th>Đường Trên (TOP)</th>
+                <th>Đi Rừng (JGL)</th>
+                <th>Đường Giữa (MID)</th>
+                <th>Xạ Thủ (BOT)</th>
+                <th>Hỗ Trợ (SUP)</th>
+                <th>HLV Trưởng</th>
+                <th>Thành tích &amp; Dấu ấn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-year="2027" class="row-highlight">
+                <td><span class="year-badge">2027 ★</span></td>
+                <td><strong>Dplus KIA</strong></td>
+                <td><strong>Doran</strong></td>
+                <td><strong>Kanavi</strong></td>
+                <td><strong>ShowMaker</strong></td>
+                <td><strong>Smash</strong></td>
+                <td><strong>Delight</strong></td>
+                <td>cvMax</td>
+                <td>Đội hình Super Team chính thức mùa giải 2027</td>
+              </tr>
+              <tr data-year="2026">
+                <td><span class="year-badge">2026</span></td>
+                <td><strong>Dplus KIA</strong></td>
+                <td>Siwoo</td>
+                <td>Lucid</td>
+                <td>ShowMaker</td>
+                <td>Smash</td>
+                <td>Career</td>
+                <td>cvMax</td>
+                <td>LCK Cup 2026 Lower Finals &amp; Worlds 2026 Swiss Stage</td>
+              </tr>
+              <tr data-year="2025">
+                <td><span class="year-badge">2025</span></td>
+                <td><strong>Dplus KIA</strong></td>
+                <td>Siwoo</td>
+                <td>Lucid</td>
+                <td>ShowMaker</td>
+                <td>Aiming</td>
+                <td>BeryL</td>
+                <td>Bengi</td>
+                <td>Đôn tài năng trẻ Siwoo lên đội một LCK</td>
+              </tr>
+              <tr data-year="2024">
+                <td><span class="year-badge">2024</span></td>
+                <td><strong>Dplus KIA</strong></td>
+                <td>Kingen</td>
+                <td>Lucid</td>
+                <td>ShowMaker</td>
+                <td>Aiming</td>
+                <td>Kellin / Moham</td>
+                <td>Zefa</td>
+                <td>Hạng 3 Vòng loại khu vực, dự CKTG 2024</td>
+              </tr>
+              <tr data-year="2023">
+                <td><span class="year-badge">2023</span></td>
+                <td><strong>Dplus KIA</strong></td>
+                <td>Canna</td>
+                <td>Canyon</td>
+                <td>ShowMaker</td>
+                <td>Deft</td>
+                <td>Kellin / Bible</td>
+                <td>Acorn</td>
+                <td>Vòng Thụy Sĩ CKTG 2023</td>
+              </tr>
+              <tr data-year="2022">
+                <td><span class="year-badge">2022</span></td>
+                <td><strong>DWG KIA</strong></td>
+                <td>Nuguri / Burdol</td>
+                <td>Canyon</td>
+                <td>ShowMaker</td>
+                <td>deokdam</td>
+                <td>Kellin</td>
+                <td>Daeny</td>
+                <td>Tứ kết CKTG 2022; Đội trẻ VĐ LCK CL Xuân &amp; Hè</td>
+              </tr>
+              <tr data-year="2021">
+                <td><span class="year-badge">2021</span></td>
+                <td><strong>DWG KIA</strong></td>
+                <td>Khan</td>
+                <td>Canyon</td>
+                <td>ShowMaker</td>
+                <td>Ghost / Rahel</td>
+                <td>BeryL</td>
+                <td>kkOma</td>
+                <td>Vô địch LCK Xuân &amp; Hè 2021; Á quân MSI &amp; CKTG 2021</td>
+              </tr>
+              <tr data-year="2020" class="row-highlight">
+                <td><span class="year-badge gold">2020 ★</span></td>
+                <td><strong>DAMWON Gaming</strong></td>
+                <td><strong>Nuguri</strong></td>
+                <td><strong>Canyon</strong></td>
+                <td><strong>ShowMaker</strong></td>
+                <td><strong>Ghost</strong></td>
+                <td><strong>BeryL</strong></td>
+                <td>Zefa</td>
+                <td><strong style="color: var(--gold);">Vô địch LCK Hè, Vô địch CKTG 2020 &amp; KeSPA Cup</strong></td>
+              </tr>
+              <tr data-year="2019">
+                <td><span class="year-badge">2019</span></td>
+                <td><strong>DAMWON Gaming</strong></td>
+                <td>Nuguri / Flame</td>
+                <td>Canyon / Punch</td>
+                <td>ShowMaker</td>
+                <td>Nuclear</td>
+                <td>BeryL / Hoit</td>
+                <td>Kim</td>
+                <td>Vô địch Rift Rivals 2019; Tứ kết CKTG 2019</td>
+              </tr>
+              <tr data-year="2018">
+                <td><span class="year-badge">2018</span></td>
+                <td><strong>DAMWON Gaming</strong></td>
+                <td>Nuguri</td>
+                <td>Canyon / Crush</td>
+                <td>ShowMaker</td>
+                <td>Nuclear / Alive</td>
+                <td>BeryL / Hoit</td>
+                <td>Micro</td>
+                <td>Vô địch CK Mùa Hè 2018, thăng hạng LCK</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="trophy-cabinet">
+        <div class="section-head">
+          <div>
+            <span class="tag">TROPHY CABINET • MỚI NHẤT TRƯỚC</span>
+            <h2 style="margin-top: 4px;">Bảng vàng thành tích</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="trophy-card">
+            <div class="trophy-media trophy-collage-2">
+              <img src="2021W.jpg" alt="DWG KIA tại chung kết CKTG 2021" loading="lazy" onerror="this.onerror=null;this.src='2021lck.jpg';">
+              <img src="msi.webp" alt="Khoảnh khắc tại MSI 2021" loading="lazy" onerror="this.onerror=null;this.src='images/hero-seasons.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag">2021 • QUỐC TẾ TIER S</span>
+                <span class="trophy-rank silver">2x Á QUÂN</span>
+              </div>
+              <h3>Chung Kết Thế Giới 2021 &amp; MSI 2021</h3>
+              <p>Hai lần tiến tới ván 5 trận Chung kết tổng tại Reykjavík (Iceland), chỉ chịu thua sát nút 2–3 trước EDG và RNG.</p>
+            </div>
+          </div>
+
+          <div class="trophy-card">
+            <div class="trophy-media">
+              <img src="2021lck.jpg" alt="DWG KIA nâng cúp LCK Mùa Hè 2021" loading="lazy" onerror="this.onerror=null;this.src='images/match-2021-lck.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag">2021 HÈ • QUỐC NỘI LCK</span>
+                <span class="trophy-rank">VÔ ĐỊCH</span>
+              </div>
+              <h3>LCK Mùa Hè 2021</h3>
+              <p>Cú hat-trick vô địch LCK khi đánh bại T1 3–1 trong trận chung kết.</p>
+            </div>
+          </div>
+
+          <div class="trophy-card">
+            <div class="trophy-media">
+              <img src="lck2021.jpg" alt="DWG KIA nâng cúp LCK Mùa Xuân 2021" loading="lazy" onerror="this.onerror=null;this.src='2021lck.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag">2021 XUÂN • QUỐC NỘI LCK</span>
+                <span class="trophy-rank">VÔ ĐỊCH</span>
+              </div>
+              <h3>LCK Mùa Xuân 2021</h3>
+              <p>Vô địch LCK liên tiếp khi đánh bại Gen.G 3–0, mang về chiếc cúp quốc nội thứ hai.</p>
+            </div>
+          </div>
+
+          <div class="trophy-card gold-border">
+            <div class="trophy-media">
+              <img src="dwgsn.jpg" alt="DAMWON Gaming vô địch CKTG 2020" loading="lazy" onerror="this.onerror=null;this.src='images/match-2020-worlds.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag" style="color: var(--gold);">2020 • QUỐC TẾ TIER S</span>
+                <span class="trophy-rank gold">VÔ ĐỊCH</span>
+              </div>
+              <h3>Chung Kết Thế Giới 2020 (Worlds)</h3>
+              <p>Đánh bại Suning 3–1 tại Thượng Hải (31/10/2020). Canyon nhận danh hiệu Finals MVP và có bộ trang phục vinh danh riêng.</p>
+            </div>
+          </div>
+
+          <div class="trophy-card">
+            <div class="trophy-media">
+              <img src="2020lck.jpg" alt="DAMWON Gaming nâng cúp LCK Mùa Hè 2020" loading="lazy" onerror="this.onerror=null;this.src='2021lck.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag">2020 HÈ • QUỐC NỘI LCK</span>
+                <span class="trophy-rank">VÔ ĐỊCH</span>
+              </div>
+              <h3>LCK Mùa Hè 2020</h3>
+              <p>DAMWON Gaming đánh bại DRX 3–0 để lần đầu nâng cao chiếc cúp vô địch LCK.</p>
+            </div>
+          </div>
+
+          <div class="trophy-card">
+            <div class="trophy-media">
+              <img src="kes2020.webp" alt="DAMWON Gaming vô địch KeSPA Cup 2020" loading="lazy" onerror="this.onerror=null;this.src='dwgsn.jpg';">
+            </div>
+            <div class="trophy-body">
+              <div class="trophy-top">
+                <span class="tag">2020 • GIẢI QUỐC NỘI</span>
+                <span class="trophy-rank">VÔ ĐỊCH</span>
+              </div>
+              <h3>KeSPA Cup 2020</h3>
+              <p>Khép lại năm lịch sử 2020 với thêm một danh hiệu vô địch trước khi bước sang mùa giải mới.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PLAYERS & COACHES (LCK 2027 & ALUMNI)                         -->
+    <!-- ===================================================================== -->
+    <div id="view-player" class="spa-view">
+      <section class="dk-full-banner">
+        <img src="player(1).webp" alt="Dplus KIA Players & Coaches Banner" onerror="this.style.display='none';">
+        <div class="dk-full-banner-content">
+          <span class="dk-full-banner-eyebrow">LCK • LCK CL • ALUMNI</span>
+          <h1 class="dk-full-banner-title">PLAYERS &amp; COACHES</h1>
+        </div>
+      </section>
+
+      <div class="subtab-bar">
+        <button type="button" class="btn active player-subtab-btn" data-subtab="lck-2027">1. Đội hình LCK &amp; HLV (2027)</button>
+        <button type="button" class="btn player-subtab-btn" data-subtab="alumni">2. Cựu tuyển thủ &amp; HLV tiền nhiệm</button>
+      </div>
+
+      <div id="subtab-lck-2027" class="subtab-pane active-subtab">
+        <div class="filters">
+          <input type="text" class="tab-search" placeholder="Tìm tuyển thủ hoặc HLV LCK 2027 (Doran, Kanavi, ShowMaker, Smash, Delight, cvMax)...">
+          <button type="button" class="btn filter-tag-btn active" data-tag="all">Tất cả (6)</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="Doran">Doran</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="Kanavi">Kanavi</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="ShowMaker">ShowMaker</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="Smash">Smash</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="Delight">Delight</button>
+          <button type="button" class="btn filter-tag-btn" data-tag="Coach">Ban Huấn Luyện</button>
+        </div>
+
+        <div class="section-head" style="margin-top: 6px;">
+          <div>
+            <span class="tag">LCK STARTING ROSTER • 2027</span>
+            <h2 style="margin-top: 2px;">Tuyển thủ đội hình chính LCK (2027)</h2>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-bottom: 26px;">
+          <div class="card filterable-item" data-tag="Doran">
+            <div class="card-thumb portrait-thumb">
+              <img src="doran.jpg" alt="Doran" onerror="this.style.display='none';">
+              <span class="card-badge">LCK • TOP</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">League of Legends • LCK Roster (2027) • Gia nhập 20/11/2026</div>
+              <h3>Doran — 최현준 (Choi Hyeon-joon)</h3>
+              <p>Đường trên đội hình chính LCK của Dplus KIA. Cân bằng tốt giữa đi đường chủ động, chống chịu tuyến đầu và giữ nhịp giao tranh tổng.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Tier / Division</span><strong>LCK Main</strong></div>
+                <div class="stat-box"><span>Signature Pool</span><strong>Jax, Aatrox, Gnar</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">YouTube DK</a>
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="lol-doran" data-title="Doran (최현준) • LCK TOP" data-category="LOL PLAYER" data-url="player.html?player=Doran">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-tag="Kanavi">
+            <div class="card-thumb portrait-thumb">
+              <img src="kanavi.jpg" alt="Kanavi" onerror="this.style.display='none';">
+              <span class="card-badge">LCK • JUNGLE</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">League of Legends • LCK Roster (2027) • Gia nhập 20/11/2026</div>
+              <h3>Kanavi — 서진혁 (Seo Jin-hyeok)</h3>
+              <p>Đi rừng đội hình chính LCK của Dplus KIA. Nổi bật với lối đánh kiểm soát rừng hổ báo, chiếm mục tiêu lớn và tạo lợi thế sớm cho các đường.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Tier / Division</span><strong>LCK Main</strong></div>
+                <div class="stat-box"><span>Signature Pool</span><strong>Lee Sin, Viego, Nidalee</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">YouTube DK</a>
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="lol-kanavi" data-title="Kanavi (서진혁) • LCK JGL" data-category="LOL PLAYER" data-url="player.html?player=Kanavi">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-tag="ShowMaker">
+            <div class="card-thumb portrait-thumb">
+              <img src="showmarker.jpg" alt="ShowMaker" onerror="this.style.display='none';">
+              <span class="card-badge">LCK • MID • CAPTAIN</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">League of Legends • LCK Captain • Kỷ niệm 9 năm (27/11/2026)</div>
+              <h3>ShowMaker — 허수 (Heo Su)</h3>
+              <p>Đường giữa và đội trưởng bất diệt của Dplus KIA từ năm 2017, nhà vô địch CKTG 2020 và là linh hồn lối chơi của toàn đội.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Role</span><strong>Mid / Captain</strong></div>
+                <div class="stat-box"><span>Signature Pool</span><strong>Syndra, Orianna, TF</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">THE MOMENT</a>
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="lol-showmaker" data-title="ShowMaker (허수) • LCK MID Captain" data-category="LOL PLAYER" data-url="player.html?player=ShowMaker">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-tag="Smash">
+            <div class="card-thumb portrait-thumb">
+              <img src="smash.jpg" alt="Smash" onerror="this.style.display='none';">
+              <span class="card-badge">LCK • BOT</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">League of Legends • LCK Roster (2027) • Gia hạn 18/11/2026</div>
+              <h3>Smash — 신금재 (Sin Geum-jae)</h3>
+              <p>Xạ thủ chủ lực gia hạn cùng Dplus KIA cho mùa giải 2027, mạnh ở khả năng gây sát thương liên tục và giữ vị trí giao tranh cuối trận.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Tier / Division</span><strong>LCK Main</strong></div>
+                <div class="stat-box"><span>Signature Pool</span><strong>Kai'Sa, Zeri, Ezreal</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">YouTube DK</a>
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="lol-smash" data-title="Smash (신금재) • LCK BOT" data-category="LOL PLAYER" data-url="player.html?player=Smash">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-tag="Delight">
+            <div class="card-thumb portrait-thumb">
+              <img src="delight.jpg" alt="Delight" onerror="this.style.display='none';">
+              <span class="card-badge">LCK • SUPPORT</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">League of Legends • LCK Roster (2027) • Gia nhập 23/11/2026</div>
+              <h3>Delight — 유환중 (Yoo Hwan-joong)</h3>
+              <p>Hỗ trợ đội hình chính LCK của Dplus KIA. Chủ động mở giao tranh, kiểm soát tầm nhìn và phối hợp nhịp nhàng cùng Kanavi – Smash.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Tier / Division</span><strong>LCK Main</strong></div>
+                <div class="stat-box"><span>Signature Pool</span><strong>Rakan, Alistar, Leona</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener" class="btn">YouTube DK</a>
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="lol-delight" data-title="Delight (유환중) • LCK SUP" data-category="LOL PLAYER" data-url="player.html?player=Delight">☆ Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <span class="tag">LCK COACHING STAFF • 2027</span>
+            <h2 style="margin-top: 2px;">Ban Huấn Luyện đội hình chính LCK (HLV)</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card filterable-item" data-tag="Coach">
+            <div class="card-thumb portrait-thumb">
+              <img src="wccv.jpg" alt="Head Coach cvMax" loading="lazy" onerror="this.style.display='none';">
+              <span class="card-badge">HEAD COACH • HLV TRƯỞNG</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">Coaching Staff • LCK Main • Gia hạn 18/11/2026</div>
+              <h3>cvMax — 김대호 (Kim Dae-ho)</h3>
+              <p>Huấn luyện viên trưởng của Dplus KIA tại LCK 2027. Nổi tiếng với tư duy cấm/chọn sáng tạo, khai phá tiềm năng tuyển thủ và xây dựng lối chơi kỷ luật.</p>
+              <div class="player-stats">
+                <div class="stat-box"><span>Chức vụ</span><strong>Head Coach</strong></div>
+                <div class="stat-box"><span>Trạng thái</span><strong>Renewed 2027</strong></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">X @DplusKIA</a>
+                <button type="button" class="btn btn-save" data-id="coach-cvmax" data-title="cvMax (김대호) • Head Coach LCK" data-category="COACHING STAFF" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-alumni" class="subtab-pane">
+        <div class="section-head" style="margin-bottom: 14px;">
+          <div>
+            <span class="tag">LEGENDS &amp; ALUMNI • MỚI NHẤT TRƯỚC</span>
+            <h2 style="margin-top: 2px;">Cựu tuyển thủ &amp; HLV ghi dấu ấn lịch sử Dplus KIA</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="beryl.jpg" alt="BeryL" onerror="this.style.display='none';">
+              <span class="card-badge gold">SUP • 2017–2021, 2025–2026</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2017 – 2021, 2025 – 2026 • Vô địch CKTG 2020 • 3x VĐ LCK</div>
+              <h3>BeryL — 조건희 (Cho Geon-hee)</h3>
+              <p>Bộ não macro thiên tài gắn bó từ những ngày đầu thành lập DAMWON Gaming, cùng đội vô địch CKTG 2020, 3 lần vô địch LCK và tái hợp mái nhà xưa giai đoạn 2025–2026.</p>
+              <div class="card-actions">
+                <span class="year-badge gold">★ Huyền thoại CLB</span>
+                <button type="button" class="btn btn-save" data-id="alumni-beryl" data-title="BeryL (조건희) • Huyền thoại DK" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="lucid.webp" alt="Lucid" onerror="this.style.display='none';">
+              <span class="card-badge">JGL • 2024 – 2026</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2024 – 2026 • Thế hệ vàng trưởng thành từ LCK CL</div>
+              <h3>Lucid — 최용혁 (Choi Yong-hyeok)</h3>
+              <p>Tài năng đi rừng xuất sắc trưởng thành từ lò đào tạo Dplus KIA Challengers, gánh vác trọng trách kiểm soát rừng của Dplus KIA giai đoạn 2024–2026.</p>
+              <div class="card-actions">
+                <span class="year-badge">2024 – 2026</span>
+                <button type="button" class="btn btn-save" data-id="alumni-lucid" data-title="Lucid (최용혁) • Dplus KIA 2024–2026" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="siwoo.jpg" alt="Siwoo" onerror="this.style.display='none';">
+              <span class="card-badge">TOP • 2025 – 2026</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2025 – 2026 • Đường trên trưởng thành từ LCK CL</div>
+              <h3>Siwoo — 전시우 (Jeon Si-woo)</h3>
+              <p>Đường trên trẻ đầy triển vọng bước lên đội một từ Dplus KIA Challengers, mang lại sự năng động ở cánh trên giai đoạn 2025–2026.</p>
+              <div class="card-actions">
+                <span class="year-badge">2025 – 2026</span>
+                <button type="button" class="btn btn-save" data-id="alumni-siwoo" data-title="Siwoo (전시우) • Dplus KIA 2025–2026" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="canyon.jpg" alt="Canyon" onerror="this.style.display='none';">
+              <span class="card-badge gold">JGL • 2018 – 2023 • WORLDS MVP</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2018 – 2023 • Vô địch CKTG 2020 (Finals MVP) • 3x VĐ LCK</div>
+              <h3>Canyon — 김건부 (Kim Geon-bu)</h3>
+              <p>Người đi rừng vĩ đại nhất lịch sử đội tuyển và là một trong những Jungle xuất sắc nhất thế giới. Gắn bó 5 năm cùng DWG/DK trước khi rời đội cuối năm 2023.</p>
+              <div class="card-actions">
+                <span class="year-badge gold">★ Huyền thoại CLB</span>
+                <button type="button" class="btn btn-save" data-id="alumni-canyon" data-title="Canyon (김건부) • Huyền thoại DK" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="deft.jpg" alt="Deft" onerror="this.style.display='none';">
+              <span class="card-badge">BOT • 2023</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2023 • Vòng Thụy Sĩ CKTG 2023</div>
+              <h3>Deft — 김혁규 (Kim Hyuk-kyu)</h3>
+              <p>Xạ thủ kỳ cựu huyền thoại khoác áo Dplus KIA trong mùa giải 2023 ngay sau chức vô địch CKTG 2022, để lại nhiều dấu ấn chuyên môn sâu sắc và dẫn dắt đội dự CKTG 2023.</p>
+              <div class="card-actions">
+                <span class="year-badge">Mùa giải 2023</span>
+                <button type="button" class="btn btn-save" data-id="alumni-deft" data-title="Deft (김혁규) • Dplus KIA 2023" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="nuguri.jpg" alt="Nuguri" onerror="this.style.display='none';">
+              <span class="card-badge gold">TOP • 2017 – 2020, 2022</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2017 – 2020, 2022 • Vô địch CKTG 2020 • Thăng hạng LCK</div>
+              <h3>Nuguri — 장하권 (Jang Ha-gwon)</h3>
+              <p>Đường trên có lối chơi áp đảo bậc nhất thế giới giai đoạn 2019–2020, công thần từ thuở Challengers Korea giúp DAMWON thăng hạng và bước lên ngôi vương CKTG 2020.</p>
+              <div class="card-actions">
+                <span class="year-badge gold">★ Huyền thoại CLB</span>
+                <button type="button" class="btn btn-save" data-id="alumni-nuguri" data-title="Nuguri (장하권) • Huyền thoại DK" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="ghost.webp" alt="Ghost" onerror="this.style.display='none';">
+              <span class="card-badge gold">BOT • 2020 – 2021</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2020 – 2021 • Vô địch CKTG 2020 • 3x VĐ LCK</div>
+              <h3>Ghost — 장용준 (Jang Yong-jun)</h3>
+              <p>Mảnh ghép hoàn thiện đội hình hoàng kim DWG 2020. Lối chơi xạ thủ cánh yếu chuẩn mực của Ghost giúp bộ ba Nuguri – Canyon – ShowMaker phát huy tối đa sức mạnh.</p>
+              <div class="card-actions">
+                <span class="year-badge">Nhà vô địch 2020</span>
+                <button type="button" class="btn btn-save" data-id="alumni-ghost" data-title="Ghost (장용준) • Nhà vô địch 2020" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="khan.webp" alt="Khan" onerror="this.style.display='none';">
+              <span class="card-badge">TOP • 2021</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2021 • 2x Vô địch LCK 2021 • Á quân MSI &amp; CKTG 2021</div>
+              <h3>Khan — 김동하 (Kim Dong-ha)</h3>
+              <p>Tượng đài đường trên Hàn Quốc gia nhập DWG KIA năm 2021, cùng đội giành trọn 2 danh hiệu LCK Xuân &amp; Hè 2021 và lọt vào 2 trận chung kết quốc tế trước khi giải nghệ.</p>
+              <div class="card-actions">
+                <span class="year-badge">Mùa giải 2021</span>
+                <button type="button" class="btn btn-save" data-id="alumni-khan" data-title="Khan (김동하) • DWG KIA 2021" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-thumb portrait-thumb">
+              <img src="kellin.jpg" alt="Kellin" onerror="this.style.display='none';">
+              <span class="card-badge">SUP • 2022 – 2024</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2022 – 2024 • Hỗ trợ giai đoạn DWG KIA &amp; Dplus KIA</div>
+              <h3>Kellin — 김형규 (Kim Hyeong-gyu)</h3>
+              <p>Hỗ trợ gắn bó với đội tuyển qua giai đoạn chuyển giao từ DWG KIA sang Dplus KIA (2022–2024), cùng đội góp mặt tại CKTG 2022, 2023 và 2024.</p>
+              <div class="card-actions">
+                <span class="year-badge">2022 – 2024</span>
+                <button type="button" class="btn btn-save" data-id="alumni-kellin" data-title="Kellin (김형규) • DK 2022–2024" data-category="ALUMNI" data-url="player.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: SEASONS & EVENTS                                              -->
+    <!-- ===================================================================== -->
+    <div id="view-match" class="spa-view">
+      <section class="dk-full-banner">
+        <img src="images/hero-seasons.jpg" alt="Dplus KIA Seasons Banner" loading="lazy">
+        <div class="dk-full-banner-content">
+          <span class="dk-full-banner-eyebrow">LCK • FIRST STAND • MSI • WORLDS</span>
+          <h1 class="dk-full-banner-title">SEASONS &amp; EVENTS</h1>
+          <p class="dk-full-banner-sub">Kho lưu trữ giải đấu LMHT &amp; highlight các trận cầu kinh điển sắp xếp theo mùa mới nhất</p>
+        </div>
+      </section>
+
+      <section class="panel" id="tournaments">
+        <span class="tag">TOURNAMENTS</span>
+        <h2 style="margin: 6px 0 14px;">Hệ thống giải đấu LMHT tham dự</h2>
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gnar_0.jpg" alt="LCK" onerror="this.onerror=null;this.src='images/match-2021-lck.jpg';">
+              <span class="card-badge">KOREA • TIER 1</span>
+            </div>
+            <div class="card-body">
+              <h3>LCK</h3>
+              <p>Giải vô địch Liên Minh Huyền Thoại Hàn Quốc (3x Vô địch).</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Taliyah_0.jpg" alt="LCK CL" onerror="this.onerror=null;this.src='images/banner-05.jpg';">
+              <span class="card-badge">KOREA • TIER 2</span>
+            </div>
+            <div class="card-body">
+              <h3>LCK CL</h3>
+              <p>LCK Challengers League dành cho đội trẻ (2x Vô địch 2022).</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zeri_0.jpg" alt="First Stand & MSI" onerror="this.onerror=null;this.src='images/hero-seasons.jpg';">
+              <span class="card-badge">INTERNATIONAL</span>
+            </div>
+            <div class="card-body">
+              <h3>First Stand &amp; MSI</h3>
+              <p>Các giải đấu quốc tế đầu năm và giữa mùa (Á quân MSI 2021).</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-thumb">
+              <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kennen_23.jpg" alt="Worlds CKTG" onerror="this.onerror=null;this.src='images/match-2020-worlds.jpg';">
+              <span class="card-badge gold">WORLDS • TIER S</span>
+            </div>
+            <div class="card-body">
+              <h3>Worlds (CKTG)</h3>
+              <p>Chung Kết Thế Giới — Giải đấu danh giá nhất năm (Vô địch 2020).</p>
+            </div>
+          </div>
+        </div>
+        <div class="notice">
+          Đang giai đoạn tiền mùa giải 2027. Xem lại kho lưu trữ trận đấu nổi bật các mùa giải bên dưới hoặc theo dõi lịch thi đấu mới tại LoL Esports.
+        </div>
+      </section>
+
+      <section class="panel" id="official-matches">
+        <div class="section-head">
+          <h2>Seasons &amp; events archive (Mới nhất → Cũ nhất)</h2>
+          <div class="filters" style="margin: 0;">
+            <input type="text" class="tab-search" placeholder="Search matches...">
+            <select id="seasonFilter">
+              <option value="all">Tất cả các năm (Mới nhất trước)</option>
+              <option value="2026">2026 Season (LCK Cup &amp; Worlds)</option>
+              <option value="2022">2022 Season (Worlds Quarterfinal)</option>
+              <option value="2021">2021 Season (LCK Back-to-Back)</option>
+              <option value="2020">2020 Season (Worlds Champion)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card filterable-item" data-season="2026">
+            <div class="card-thumb">
+              <img src="images/match-2026-bfx.jpg" alt="DK vs BFX" loading="lazy">
+              <span class="card-badge">2026 • LCK CUP FINALS</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2026 • Official • LCK Global • Lower Finals</div>
+              <h3>BFX vs DK | Woori Bank 2026 LCK CUP LOWER FINALS</h3>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/watch?v=s1c2L1Cyaco" target="_blank" rel="noopener" class="btn">View original</a>
+                <button type="button" class="btn btn-save" data-id="match-2" data-title="BFX vs DK | 2026 LCK CUP LOWER FINALS" data-category="MATCH 2026" data-url="match.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-season="2026">
+            <div class="card-thumb">
+              <img src="images/match-2026-t1.jpg" alt="DK vs T1" loading="lazy">
+              <span class="card-badge">2026 • LCK CUP</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2026 • Official • LCK Global • Playoffs Lower R3</div>
+              <h3>T1 vs DK | Playoffs Lower R3 Game 3 | 2026 LCK CUP</h3>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/watch?v=cpGMpblx36g" target="_blank" rel="noopener" class="btn">View original</a>
+                <button type="button" class="btn btn-save" data-id="match-1" data-title="T1 vs DK | 2026 LCK CUP" data-category="MATCH 2026" data-url="match.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-season="2022">
+            <div class="card-thumb">
+              <img src="images/match-2022-worlds.jpg" alt="Worlds 2022 DK vs Gen.G" loading="lazy">
+              <span class="card-badge">2022 • WORLDS QUARTERFINAL</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2022 • Official • LoL Esports • Quarterfinals (2–3)</div>
+              <h3>DK vs GEN | Worlds 2022 Quarterfinals Full Highlights</h3>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/watch?v=oUsSrzVykWg" target="_blank" rel="noopener" class="btn">View original</a>
+                <button type="button" class="btn btn-save" data-id="match-2022" data-title="DK vs GEN | Worlds 2022 Quarterfinals" data-category="MATCH 2022" data-url="match.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-season="2021">
+            <div class="card-thumb">
+              <img src="images/match-2021-lck.jpg" alt="LCK Summer 2021" loading="lazy">
+              <span class="card-badge">2021 • LCK SUMMER FINAL</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2021 • Official • LCK Global • Grand Final (3–1)</div>
+              <h3>DK vs T1 | 2021 LCK Summer Finals Highlights</h3>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/watch?v=m5IY7xwPJW8" target="_blank" rel="noopener" class="btn">View original</a>
+                <button type="button" class="btn btn-save" data-id="match-2021" data-title="DK vs T1 | 2021 LCK Summer Finals" data-category="MATCH 2021" data-url="match.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card filterable-item" data-season="2020">
+            <div class="card-thumb">
+              <img src="images/match-2020-worlds.jpg" alt="Worlds 2020" loading="lazy">
+              <span class="card-badge gold">2020 • WORLDS FINAL</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">2020 • Official • LoL Esports • Grand Final (3–1)</div>
+              <h3>DWG vs SN | Worlds 2020 Grand Final Highlights</h3>
+              <div class="card-actions">
+                <a href="https://www.youtube.com/watch?v=bJeG2xddRt8" target="_blank" rel="noopener" class="btn">View original</a>
+                <button type="button" class="btn btn-save" data-id="match-3" data-title="DWG vs SN | Worlds 2020 Grand Final" data-category="MATCH 2020" data-url="match.html">☆ Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: OFFICIAL UPDATES                                              -->
+    <!-- ===================================================================== -->
+    <div id="view-news" class="spa-view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">OFFICIAL UPDATES &amp; IMAGE ARCHIVE • LAST UPDATE</span>
+          <h1>Official Updates</h1>
+          <p>Thông báo chính thức từ X (Twitter) của Dplus KIA sắp xếp từ mới nhất đến cũ hơn chuẩn bị cho mùa giải 2027.</p>
+        </div>
+        <button type="button" class="btn primary add-fan-link-btn">+ Add fan link</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" class="tab-search" placeholder="Search updates (ShowMaker, Doran, Kanavi, Delight, cvMax, Lucid, Career)...">
+      </div>
+
+      <div class="grid" id="image-archive">
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="thanklucid.jpg" alt="Thank you Lucid" onerror="this.style.display='none';">
+            <span class="card-badge">03/12/2026 • FAREWELL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 공식 이미지 • 2026. 12. 03.</div>
+            <h3>Thank you, Lucid — Cảm ơn chặng đường đồng hành cùng Lucid</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-thank-lucid" data-title="Thank you, Lucid (2026.12.03)" data-category="OFFICIAL X" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="9th.jpg" alt="ShowMaker 9th Anniversary" onerror="this.style.display='none';">
+            <span class="card-badge gold">27/11/2026 • ANNIVERSARY</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 공식 이미지 • 2026. 11. 27.</div>
+            <h3>쇼메이커 선수의 데뷔 9주년을 축하합니다! ShowMaker's 9th Debut Anniversary!</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-sm9" data-title="ShowMaker 9th Debut Anniversary (2026.11.27)" data-category="OFFICIAL X" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="wcdl.jpg" alt="Delight Join" onerror="this.style.display='none';">
+            <span class="card-badge">23/11/2026 • ROSTER</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 23.</div>
+            <h3>Delight 딜라이트 합류 — Chào mừng Hỗ trợ Delight gia nhập Dplus KIA</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-delight" data-title="Delight 딜라이트 합류 (2026.11.23)" data-category="ROSTER" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="thankcareer.jpg" alt="Thank you Career" onerror="this.style.display='none';">
+            <span class="card-badge">23/11/2026 • FAREWELL</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 공식 이미지 • 2026. 11. 23.</div>
+            <h3>Thank you, Career — Lời tri ân gửi tới Career</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-thank-career" data-title="Thank you, Career (2026.11.23)" data-category="OFFICIAL X" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="wcknv.jpg" alt="Kanavi Join" onerror="this.style.display='none';">
+            <span class="card-badge">20/11/2026 • ROSTER</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 20.</div>
+            <h3>Kanavi 카나비 합류 — Chào mừng Đi rừng Kanavi gia nhập Dplus KIA</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-kanavi" data-title="Kanavi 카나비 합류 (2026.11.20)" data-category="ROSTER" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="wcdr.jpg" alt="Doran Join" onerror="this.style.display='none';">
+            <span class="card-badge">20/11/2026 • ROSTER</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 20.</div>
+            <h3>Doran 도란 합류 — Chào mừng Đường trên Doran gia nhập Dplus KIA</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-doran" data-title="Doran 도란 합류 (2026.11.20)" data-category="ROSTER" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="sms.jpg" alt="Smash Renewal" onerror="this.style.display='none';">
+            <span class="card-badge">18/11/2026 • RE-SIGN</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 18.</div>
+            <h3>Smash 재계약 — Gia hạn hợp đồng xạ thủ</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-resign-smash" data-title="Smash Re-signing (2026.11.18)" data-category="ROSTER" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="smk.jpg" alt="ShowMaker Renewal" onerror="this.style.display='none';">
+            <span class="card-badge">18/11/2026 • RE-SIGN</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 18.</div>
+            <h3>ShowMaker 재계약 — Gia hạn hợp đồng đường giữa</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-resign-showmaker" data-title="ShowMaker Re-signing (2026.11.18)" data-category="ROSTER" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card filterable-item">
+          <div class="card-thumb">
+            <img src="wccv.jpg" alt="cvMax Renewal" onerror="this.style.display='none';">
+            <span class="card-badge">18/11/2026 • COACHING</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">X • 로스터 발표 • 2026. 11. 18.</div>
+            <h3>cvMax 감독 재계약 — HLV trưởng cvMax tiếp tục dẫn dắt Dplus KIA</h3>
+            <div class="card-actions">
+              <a href="https://x.com/DplusKIA" target="_blank" rel="noopener" class="btn">View original post</a>
+              <button type="button" class="btn btn-save" data-id="news-cvmax" data-title="Head Coach cvMax Re-signing (2026.11.18)" data-category="COACHING" data-url="news.html">☆ Save</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: BROWSE VIDEOS                                                 -->
+    <!-- ===================================================================== -->
+    <div id="view-gallery" class="spa-view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">VIDEOS • LAST UPDATE FIRST</span>
+          <h1>Browse Videos &amp; Media Archive</h1>
+          <p>Kho video chính thức, vlog hậu trường và highlight tuyển thủ sắp xếp từ mới nhất, hỗ trợ lưu vào Library.</p>
+        </div>
+        <a href="#saved-library" data-nav-view="overview" data-scroll-target="saved-library" class="btn primary">Xem Library đã lưu</a>
+      </div>
+
+      <div class="filters">
+        <input type="text" class="tab-search" placeholder="Search videos...">
+        <button type="button" class="btn filter-tag-btn active" data-tag="all">All</button>
+        <button type="button" class="btn filter-tag-btn" data-tag="Team">Team</button>
+        <button type="button" class="btn filter-tag-btn" data-tag="ShowMaker">ShowMaker</button>
+        <button type="button" class="btn filter-tag-btn" data-tag="Kanavi">Kanavi</button>
+        <button type="button" class="btn filter-tag-btn" data-tag="Delight">Delight</button>
+      </div>
+
+      <div class="grid" id="popular">
+        <div class="card filterable-item" data-tag="Team">
+          <div class="card-thumb">
+            <img src="images/video-03.jpg" alt="Video Worlds 2026" loading="lazy">
+            <span class="card-badge">Team • 07/11/2026</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • Dplus KIA • 2026. 11. 07.</div>
+            <h3>디플러스 기아의 2026 월즈 여정은 계속됩니다! (feat. 신규 로스터 떡밥)</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=1jlZFymdEjI" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-2" data-title="디플러스 기아의 2026 월즈 여정" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card filterable-item" data-tag="Team">
+          <div class="card-thumb">
+            <img src="images/video-02.jpg" alt="Video Worlds 2026 vs MKOI" loading="lazy">
+            <span class="card-badge">Team • 27/10/2026</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • Dplus KIA • 2026. 10. 27.</div>
+            <h3>더 높은 곳으로! | 디플러스 기아 Worlds 2026 vs MKOI Swiss 3R</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=XEXtPYNkPWg" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-1" data-title="Worlds 2026 vs MKOI Swiss 3R" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card filterable-item" data-tag="Team">
+          <div class="card-thumb">
+            <img src="images/video-06.jpg" alt="Video Worlds Swiss Stage" loading="lazy">
+            <span class="card-badge">Team • Worlds 2026</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • LoL Esports • Worlds Swiss Stage</div>
+            <h3>The deadly DK duo puts on a SHOW! | Worlds Swiss Stage</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/shorts/Ftx91tDcMNc" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-6" data-title="The deadly DK duo puts on a SHOW!" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card filterable-item" data-tag="Kanavi">
+          <div class="card-thumb">
+            <img src="images/video-05.jpg" alt="Video Kanavi Ep 70" loading="lazy">
+            <span class="card-badge">Kanavi • Ep.70</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • LCK • Ep.70</div>
+            <h3>[롤리나잇] Ep.70 사패 즈 레전드 남긴 작품 (feat. Kanavi, Zeka)</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=LRO7jpalTcI" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-5" data-title="[롤리나잇] Ep.70 (feat. Kanavi)" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card filterable-item" data-tag="Delight">
+          <div class="card-thumb">
+            <img src="images/video-04.jpg" alt="Video Doran Delight Ep 45" loading="lazy">
+            <span class="card-badge">Doran &amp; Delight • Ep.45</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • 롤리나잇 • Ep.45</div>
+            <h3>[롤리나잇] Ep.45 랄부를 멸치 시켜버리고, 풀려나지! (feat. Doran, Delight)</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=UI0v7atOXVo" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-4" data-title="[롤리나잇] Ep.45 (feat. Doran, Delight)" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card filterable-item" data-tag="ShowMaker">
+          <div class="card-thumb">
+            <img src="images/video-01.jpg" alt="Video ShowMaker" loading="lazy">
+            <span class="card-badge">ShowMaker • 15/01/2026</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">공식 • Dplus KIA • 2026. 01. 15.</div>
+            <h3>허수-쇼메이커 - Dplus Kia the Moment</h3>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=eXx3B3BZUHw" target="_blank" rel="noopener" class="btn">View original</a>
+              <button type="button" class="btn btn-save" data-id="vid-3" data-title="허수-쇼메이커 - Dplus Kia the Moment" data-category="VIDEO" data-url="gallery.html">☆ Save</button>
+              <button type="button" class="btn btn-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: PARTNERS & BRAND                                              -->
+    <!-- ===================================================================== -->
+    <div id="view-partners" class="spa-view">
+      <section class="dk-full-banner">
+        <img src="partner.jpeg" alt="Dplus KIA Partners Walkout" onerror="this.style.display='none';">
+        <div class="dk-full-banner-content">
+          <span class="dk-full-banner-eyebrow">DPLUS KIA OFFICIAL</span>
+          <h1 class="dk-full-banner-title">PARTNERS</h1>
+          <p class="dk-full-banner-sub">Các thương hiệu đồng hành cùng đội tuyển Liên Minh Huyền Thoại Dplus KIA</p>
+        </div>
+      </section>
+
+      <section class="partners-beyond">
+        <div>
+          <span class="tag">BEYOND THE GAME</span>
+          <h2>Beyond the Game — 브랜드와 팬이 만나는 지점</h2>
+          <p>
+            Vượt ra ngoài ranh giới esports truyền thống, Dplus KIA cùng 12 đối tác chiến lược kết nối thương hiệu và người hâm mộ qua thiết bị thi đấu, thời trang, giải trí và nền tảng fandom toàn cầu.
+          </p>
+        </div>
+        <a href="mailto:business@dpluskia.gg" class="btn primary">Get in touch ↗</a>
+      </section>
+
+      <section class="panel" id="partners-main">
+        <div class="section-head">
+          <div>
+            <span class="tag">OFFICIAL PARTNERS (12 BRANDS)</span>
+            <h2 style="margin-top: 4px;">Đối tác &amp; Nhà tài trợ chính thức của Dplus KIA</h2>
+          </div>
+          <a href="https://dpluskia.gg/partners" target="_blank" rel="noopener" class="btn">dpluskia.gg/partners ↗</a>
+        </div>
+
+        <div class="partners-grid-official">
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <img src="images/partner-kia.svg" alt="Kia" onerror="this.outerHTML='<svg viewBox=\'0 0 400 300\' xmlns=\'http://www.w3.org/2000/svg\'><defs><linearGradient id=\'kiaG\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%\' stop-color=\'#0a1f3c\'/><stop offset=\'100%\' stop-color=\'#050a14\'/></linearGradient></defs><rect width=\'400\' height=\'300\' fill=\'url(#kiaG)\'/><circle cx=\'290\' cy=\'110\' r=\'90\' fill=\'#38bdf8\' fill-opacity=\'0.14\'/><path d=\'M55,220 L110,155 L295,150 L355,195 L355,225 L55,225 Z\' fill=\'#112846\' stroke=\'#79a5ff\' stroke-opacity=\'0.5\' stroke-width=\'2\'/><circle cx=\'120\' cy=\'225\' r=\'24\' fill=\'#080d17\' stroke=\'#b8f3dc\' stroke-width=\'2.5\'/><circle cx=\'295\' cy=\'225\' r=\'24\' fill=\'#080d17\' stroke=\'#b8f3dc\' stroke-width=\'2.5\'/><text x=\'200\' y=\'92\' fill=\'#ffffff\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'42\' font-weight=\'900\' letter-spacing=\'6\' text-anchor=\'middle\'>KIA</text><text x=\'200\' y=\'118\' fill=\'#b8f3dc\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'11\' font-weight=\'700\' letter-spacing=\'2\' text-anchor=\'middle\'>NAMING PARTNER • EV9</text></svg>';">
+            </div>
+            <div class="partner-card-footer">
+              <strong>Kia</strong>
+              <span>Title Sponsor</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <img src="images/partner-logitech.svg" alt="logitechG" onerror="this.outerHTML='<svg viewBox=\'0 0 400 300\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'400\' height=\'300\' fill=\'#0b1018\'/><circle cx=\'200\' cy=\'140\' r=\'100\' fill=\'#00b8fc\' fill-opacity=\'0.12\'/><rect x=\'75\' y=\'178\' width=\'190\' height=\'46\' rx=\'6\' fill=\'#151c28\' stroke=\'#ef4444\' stroke-width=\'2\'/><ellipse cx=\'305\' cy=\'200\' rx=\'24\' ry=\'34\' fill=\'#151c28\' stroke=\'#ef4444\' stroke-width=\'2\'/><text x=\'200\' y=\'106\' fill=\'#ffffff\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'34\' font-weight=\'900\' text-anchor=\'middle\'>logitech <tspan fill=\'#00b8fc\'>G</tspan></text><text x=\'200\' y=\'132\' fill=\'#9aabc1\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'11\' font-weight=\'700\' letter-spacing=\'2\' text-anchor=\'middle\'>PRO SERIES GAMING GEAR</text></svg>';">
+            </div>
+            <div class="partner-card-footer">
+              <strong>logitechG</strong>
+              <span>Gaming Gear</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <ellipse cx="200" cy="150" rx="108" ry="38" fill="#ffffff"/>
+                <text x="200" y="160" fill="#090a0d" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="900" letter-spacing="-0.5" text-anchor="middle">photoism</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>photoism</strong>
+              <span>Photo Booth</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <text x="200" y="162" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="36" font-weight="800" letter-spacing="0.5" text-anchor="middle">Nutri D-DAY</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>Nutri D-DAY</strong>
+              <span>Health &amp; Wellness</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <text x="200" y="166" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="48" font-weight="900" letter-spacing="2" text-anchor="middle">SOOP</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>SOOP</strong>
+              <span>Streaming Platform</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <text x="200" y="162" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="1" text-anchor="middle">anda seaT</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>AndaSeat</strong>
+              <span>Gaming Chair</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <img src="images/partner-crocs.svg" alt="crocs" onerror="this.outerHTML='<svg viewBox=\'0 0 400 300\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'400\' height=\'300\' fill=\'#141218\'/><circle cx=\'200\' cy=\'145\' r=\'95\' fill=\'#b8f3dc\' fill-opacity=\'0.1\'/><text x=\'200\' y=\'145\' fill=\'#ffffff\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'46\' font-weight=\'900\' letter-spacing=\'1\' text-anchor=\'middle\'>crocs</text><text x=\'200\' y=\'182\' fill=\'#b8f3dc\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'12\' font-weight=\'700\' letter-spacing=\'2\' text-anchor=\'middle\'>COME AS YOU ARE • OFFICIAL PARTNER</text></svg>';">
+            </div>
+            <div class="partner-card-footer">
+              <strong>crocs</strong>
+              <span>Footwear Partner</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <img src="images/partner-newera.svg" alt="NEW ERA" onerror="this.outerHTML='<svg viewBox=\'0 0 400 300\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'400\' height=\'300\' fill=\'#101926\'/><rect x=\'95\' y=\'82\' width=\'210\' height=\'80\' rx=\'10\' fill=\'#090d14\' stroke=\'#b8f3dc\' stroke-opacity=\'0.5\' stroke-width=\'2\'/><text x=\'200\' y=\'134\' fill=\'#ffffff\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'34\' font-weight=\'900\' letter-spacing=\'3\' text-anchor=\'middle\'>NEW ERA</text><text x=\'200\' y=\'202\' fill=\'#9aabc1\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'12\' font-weight=\'700\' letter-spacing=\'2\' text-anchor=\'middle\'>OFFICIAL HEADWEAR &amp; APPAREL</text></svg>';">
+            </div>
+            <div class="partner-card-footer">
+              <strong>NEW ERA</strong>
+              <span>Apparel &amp; Caps</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <img src="images/partner-montbest.svg" alt="Montbest" onerror="this.outerHTML='<svg viewBox=\'0 0 400 300\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'400\' height=\'300\' fill=\'#0d1826\'/><circle cx=\'200\' cy=\'140\' r=\'92\' fill=\'#38bdf8\' fill-opacity=\'0.14\'/><text x=\'200\' y=\'148\' fill=\'#ffffff\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'38\' font-weight=\'900\' text-anchor=\'middle\'>Montbest</text><text x=\'200\' y=\'182\' fill=\'#38bdf8\' font-family=\'Segoe UI,Arial,sans-serif\' font-size=\'11.5\' font-weight=\'700\' letter-spacing=\'2\' text-anchor=\'middle\'>PREMIUM NATURAL MINERAL WATER</text></svg>';">
+            </div>
+            <div class="partner-card-footer">
+              <strong>Montbest</strong>
+              <span>Beverage Partner</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <text x="200" y="160" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="300" letter-spacing="8" text-anchor="middle">DEGREVE</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>DEGREVE</strong>
+              <span>Fashion &amp; Lifestyle</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <rect x="104" y="124" width="30" height="44" rx="6" fill="none" stroke="#ffffff" stroke-width="5"/>
+                <circle cx="119" cy="152" r="7" fill="#ffffff"/>
+                <text x="224" y="162" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="800" text-anchor="middle">b.stage</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>b.stage</strong>
+              <span>Membership Platform</span>
+            </div>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-card-visual">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#090a0d"/>
+                <text x="200" y="152" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="900" letter-spacing="3" text-anchor="middle">UG</text>
+                <text x="200" y="182" fill="#cbd5e1" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" text-anchor="middle">UPTEMPO GLOBAL</text>
+              </svg>
+            </div>
+            <div class="partner-card-footer">
+              <strong>Uptempo Global</strong>
+              <span>Global Business</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="brand-identity">
+        <div class="section-head">
+          <div>
+            <span class="tag">ABOUT &amp; MEMBERSHIP</span>
+            <h2 style="margin-top: 4px;">Hệ sinh thái thương hiệu Dplus KIA</h2>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://enshop.dpluskia.gg/apparel" target="_blank" rel="noopener" class="btn primary">MD Shop ↗</a>
+            <a href="https://dpluskia.gg/socials" target="_blank" rel="noopener" class="btn">Membership &amp; Socials ↗</a>
+          </div>
+        </div>
+        <p class="muted" style="margin: 0;">
+          <strong>Dplus KIA</strong> (주식회사 에이디이스포츠 — AD Esports Co., Ltd.) đặt trụ sở tại Yeongdeungpo-gu, Seoul. Thương hiệu mang thông điệp <em>"Dplus"</em> (DAMWON + Plus: kết nối giá trị mở rộng vô hạn) kết hợp cùng tập đoàn ô tô toàn cầu <strong>KIA</strong>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#view-overview" data-nav-view="overview" class="brand">
+          <span class="mark">DK</span>
+          <span>DPLUS KIA</span>
+        </a>
+        <p>Hệ sinh thái tuyển thủ Liên Minh Huyền Thoại (LCK / LCK CL / LCK Academy Series) và kênh truyền thông cộng đồng Dplus KIA (2017–2027).</p>
+        <div class="footer-org-meta">
+          <strong>상호:</strong> 주식회사 에이디이스포츠 (AD Esports Co., Ltd.)<br>
+          <strong>대표:</strong> 이동형 • <strong>개인정보관리자:</strong> 박준형<br>
+          <strong>주소:</strong> 서울특별시 영등포구 국회대로 632 (유윈시티 1층, Dplus Kia)<br>
+          <strong>사업자등록번호:</strong> 663-87-01077 • <strong>호스팅:</strong> (주)아임웹
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Điều hướng trang</h4>
+        <ul>
+          <li><a href="#view-overview" data-nav-view="overview">Overview &amp; Library</a></li>
+          <li><a href="#view-team" data-nav-view="team">History &amp; Rosters (2027–2017)</a></li>
+          <li><a href="#view-player" data-nav-view="player">Players &amp; Alumni</a></li>
+          <li><a href="#view-match" data-nav-view="match">Seasons &amp; Events</a></li>
+          <li><a href="#view-news" data-nav-view="news">Official Updates</a></li>
+          <li><a href="#view-gallery" data-nav-view="gallery">Browse Videos</a></li>
+          <li><a href="#view-partners" data-nav-view="partners">Partners (12 Brands)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên hệ &amp; Kênh chính thức</h4>
+        <ul>
+          <li><a href="mailto:contact@dpluskia.gg">선수단 문의: contact@dpluskia.gg</a></li>
+          <li><a href="mailto:business@dpluskia.gg">파트너십 문의: business@dpluskia.gg</a></li>
+          <li><a href="mailto:fan@dpluskia.gg">팬 문의: fan@dpluskia.gg</a></li>
+          <li><a href="https://dpluskia.gg/socials" target="_blank" rel="noopener">Dplus KIA Socials (dpluskia.gg)</a></li>
+          <li><a href="https://enshop.dpluskia.gg/apparel" target="_blank" rel="noopener">Dplus KIA MD Shop</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Esports Divisions (Socials)</h4>
+        <ul>
+          <li><a href="#view-player" data-nav-view="player" data-player-subtab="lck-2027">League of Legends (LCK 2027)</a></li>
+          <li><a href="https://www.youtube.com/@DplusKIA_LoL" target="_blank" rel="noopener">YouTube @DplusKIA_LoL</a></li>
+          <li><a href="https://x.com/DplusKIA" target="_blank" rel="noopener">X (Twitter) @DplusKIA</a></li>
+          <li><a href="https://www.instagram.com/dpluskia.lol/" target="_blank" rel="noopener">Instagram @dpluskia.lol</a></li>
+          <li><a href="https://lolesports.com/" target="_blank" rel="noopener">LoL Esports Official</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Combined Fan Archive based on Dplus KIA official information (dpluskia.gg/socials). Saved items are stored locally in your browser.</span>
+      <span>Copyright &copy; 2026–2027 Dplus Kia All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+function sortRosterTable(order) {
+  const table = document.getElementById("yearlyRosterTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+
+  rows.sort((a, b) => {
+    const yearA = parseInt(a.getAttribute("data-year"), 10);
+    const yearB = parseInt(b.getAttribute("data-year"), 10);
+    return order === "asc" ? yearA - yearB : yearB - yearA;
+  });
+
+  rows.forEach((row) => tbody.appendChild(row));
+
+  const ascBtn = document.getElementById("sortAscBtn");
+  const descBtn = document.getElementById("sortDescBtn");
+  if (ascBtn && descBtn) {
+    ascBtn.classList.toggle("active", order === "asc");
+    descBtn.classList.toggle("active", order === "desc");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  let activePlayerTag = "all";
+  let activeGalleryTag = "all";
+
+  const marqueeTrack = document.getElementById("dkMarqueeTrack");
+  if (marqueeTrack) {
+    const originalSlides = Array.from(marqueeTrack.children);
+    originalSlides.forEach((slide) => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      marqueeTrack.appendChild(clone);
+    });
+  }
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navlinks = document.querySelector(".navlinks");
+  if (menuToggle && navlinks) {
+    menuToggle.addEventListener("click", () => {
+      navlinks.classList.toggle("open");
+    });
+  }
+
+  document.querySelectorAll(".nav-item > .nav-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (window.innerWidth <= 1120) {
+        const parent = link.parentElement;
+        if (!parent.classList.contains("open")) {
+          e.preventDefault();
+          document.querySelectorAll(".nav-item.open").forEach((item) => {
+            if (item !== parent) item.classList.remove("open");
+          });
+          parent.classList.add("open");
+        }
+      }
+    });
+  });
+
+  function switchPlayerSubtab(subtabId) {
+    document.querySelectorAll(".player-subtab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-subtab") === subtabId);
+    });
+    document.querySelectorAll(".subtab-pane").forEach((pane) => {
+      pane.classList.toggle("active-subtab", pane.id === "subtab-" + subtabId);
+    });
+  }
+
+  document.querySelectorAll(".player-subtab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchPlayerSubtab(btn.getAttribute("data-subtab"));
+    });
+  });
+
+  const views = document.querySelectorAll(".spa-view");
+  const topNavLinks = document.querySelectorAll(".nav-item > .nav-link[data-nav-view]");
+
+  function switchView(viewName, scrollTargetId = null, playerFilter = null, playerSubtab = null) {
+    views.forEach((v) => {
+      v.classList.toggle("active-view", v.id === "view-" + viewName);
+    });
+    topNavLinks.forEach((lnk) => {
+      lnk.classList.toggle("active", lnk.getAttribute("data-nav-view") === viewName);
+    });
+    if (navlinks) navlinks.classList.remove("open");
+
+    if (viewName === "player") {
+      switchPlayerSubtab(playerSubtab || "lck-2027");
+
+      const tagButtons = document.querySelectorAll("#view-player .filter-tag-btn");
+      if (playerFilter && tagButtons.length > 0) {
+        tagButtons.forEach((btn) => {
+          const tag = btn.getAttribute("data-tag");
+          if (tag && tag.toLowerCase() === playerFilter.toLowerCase()) {
+            tagButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activePlayerTag = tag;
+          }
+        });
+      } else if (!playerFilter && tagButtons.length > 0) {
+        tagButtons.forEach((b) => b.classList.remove("active"));
+        tagButtons[0].classList.add("active");
+        activePlayerTag = "all";
+      }
+      applyViewFilters(document.getElementById("view-player"));
+    }
+
+    if (scrollTargetId) {
+      setTimeout(() => {
+        const target = document.getElementById(scrollTargetId);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const navTrigger = e.target.closest("[data-nav-view]");
+    if (navTrigger) {
+      e.preventDefault();
+      const targetView = navTrigger.getAttribute("data-nav-view");
+      const scrollTarget = navTrigger.getAttribute("data-scroll-target");
+      const playerFilter = navTrigger.getAttribute("data-player-filter");
+      const playerSubtab = navTrigger.getAttribute("data-player-subtab");
+      switchView(targetView, scrollTarget, playerFilter, playerSubtab);
+    }
+  });
+
+  const STORAGE_KEY = "dk_fan_saved_items_v2";
+  const PLAYLIST_KEY = "dk_fan_custom_playlists_v1";
+
+  function getSavedItems() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveItems(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Lấy ID video YouTube từ nhiều dạng link khác nhau
+  function getYouTubeVideoId(url) {
+    if (!url) return "";
+    try {
+      const parsed = new URL(url, window.location.href);
+      const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+
+      if (host === "youtu.be") {
+        const shortId = parsed.pathname.split("/")[1] || "";
+        return /^[\w-]{11}$/.test(shortId) ? shortId : "";
+      }
+
+      if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+        const queryId = parsed.searchParams.get("v") || "";
+        if (/^[\w-]{11}$/.test(queryId)) return queryId;
+
+        const pathMatch = parsed.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/);
+        if (pathMatch) return pathMatch[1];
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  // Tạo link thumbnail từ URL video YouTube
+  function getYouTubeThumbnail(url) {
+    const videoId = getYouTubeVideoId(url);
+    return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "";
+  }
+
+  function syncSaveButtons() {
+    const saved = getSavedItems();
+    const savedIds = new Set(saved.map((item) => item.id));
+    document.querySelectorAll(".btn-save").forEach((btn) => {
+      const id = btn.getAttribute("data-id");
+      if (savedIds.has(id)) {
+        btn.classList.add("btn-saved");
+        btn.textContent = "★ Saved";
+      } else {
+        btn.classList.remove("btn-saved");
+        btn.textContent = "☆ Save";
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const saveBtn = e.target.closest(".btn-save");
+    if (saveBtn) {
+      const id = saveBtn.getAttribute("data-id");
+      const title = saveBtn.getAttribute("data-title");
+      const category = saveBtn.getAttribute("data-category");
+      const rawUrl = saveBtn.getAttribute("data-url") || "gallery.html";
+      const thumb =
+        saveBtn.getAttribute("data-thumb") ||
+        saveBtn.closest(".card")?.querySelector(".card-thumb img")?.getAttribute("src") ||
+        getYouTubeThumbnail(rawUrl);
+
+      let viewTarget = "gallery";
+      if (rawUrl.startsWith("player.html")) viewTarget = "player";
+      else if (rawUrl.startsWith("match.html")) viewTarget = "match";
+      else if (rawUrl.startsWith("news.html")) viewTarget = "news";
+      else if (rawUrl.startsWith("team.html")) viewTarget = "team";
+      else if (rawUrl.startsWith("index.html")) viewTarget = "overview";
+
+      let saved = getSavedItems();
+      const exists = saved.some((x) => x.id === id);
+      if (exists) {
+        saved = saved.filter((x) => x.id !== id);
+      } else {
+        saved.unshift({
+          id,
+          title,
+          category,
+          url: rawUrl,
+          thumb,
+          viewTarget,
+          savedAt: new Date().toLocaleDateString("vi-VN")
+        });
+      }
+      saveItems(saved);
+      syncSaveButtons();
+      renderSavedContainer();
+    }
+
+    const hideBtn = e.target.closest(".btn-hide");
+    if (hideBtn) {
+      const card = hideBtn.closest(".card");
+      if (card) card.style.display = "none";
+    }
+  });
+
+  function renderSavedContainer() {
+    const container = document.getElementById("savedItemsList");
+    if (!container) return;
+    const saved = getSavedItems();
+    const savedSearchInput = document.getElementById("savedSearchInput");
+    const q = savedSearchInput ? savedSearchInput.value.trim().toLowerCase() : "";
+
+    if (saved.length === 0) {
+      container.innerHTML = '<div class="notice">No matching videos or posts. Hãy nhấn nút <strong>☆ Save</strong> trên bất kỳ thẻ video, tuyển thủ hoặc bài đăng nào để lưu vào Library của bạn.</div>';
+      return;
+    }
+
+    const filtered = q
+      ? saved.filter((item) => `${item.title} ${item.category}`.toLowerCase().includes(q))
+      : saved;
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="notice">Không tìm thấy mục nào khớp với từ khóa trong Library.</div>';
+      return;
+    }
+
+    container.innerHTML = filtered
+      .map((item) => {
+        const isExternal = /^https?:\/\//i.test(item.url);
+        const linkAttr = isExternal
+          ? `href="${escapeHtml(item.url)}" target="_blank" rel="noopener"`
+          : `href="#view-${escapeHtml(item.viewTarget || "gallery")}" data-nav-view="${escapeHtml(item.viewTarget || "gallery")}"`;
+        const thumb = item.thumb || getYouTubeThumbnail(item.url);
+        const thumbHtml = thumb
+          ? `<div class="card-thumb">
+               <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';">
+               <span class="card-badge">${escapeHtml(item.category)} • SAVED</span>
+             </div>`
+          : "";
+        return `
+      <div class="card filterable-item">
+        ${thumbHtml}
+        <div class="card-body">
+          <span class="tag">${escapeHtml(item.category)} • SAVED (${escapeHtml(item.savedAt)})</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <div class="card-actions">
+            <a ${linkAttr} class="btn">View original</a>
+            <button type="button" class="btn btn-save btn-saved" data-id="${escapeHtml(item.id)}" data-title="${escapeHtml(item.title)}" data-category="${escapeHtml(item.category)}" data-url="${escapeHtml(item.url)}" data-thumb="${escapeHtml(thumb)}">★ Saved</button>
+          </div>
+        </div>
+      </div>`;
+      })
+      .join("");
+  }
+
+  const savedSearchInput = document.getElementById("savedSearchInput");
+  if (savedSearchInput) {
+    savedSearchInput.addEventListener("input", renderSavedContainer);
+  }
+
+  const openPlaylistBtn = document.getElementById("open-playlist");
+  const playlistDialog = document.getElementById("playlist-dialog");
+  const playlistForm = document.getElementById("playlist-form");
+  const playlistUrlInput = document.getElementById("playlist-url");
+  const playlistError = document.getElementById("playlist-error");
+  const playlistPreview = document.getElementById("playlist-preview");
+  const playlistPreviewImg = document.getElementById("playlist-preview-img");
+  const collectionsContainer = document.getElementById("collections");
+
+  function updatePlaylistPreview() {
+    if (!playlistPreview || !playlistPreviewImg || !playlistUrlInput) return;
+    const thumb = getYouTubeThumbnail(playlistUrlInput.value.trim());
+    if (thumb) {
+      playlistPreviewImg.src = thumb;
+      playlistPreview.hidden = false;
+    } else {
+      playlistPreviewImg.removeAttribute("src");
+      playlistPreview.hidden = true;
+    }
+  }
+
+  function renderCustomPlaylists() {
+    if (!collectionsContainer) return;
+    let customList = [];
+    try {
+      customList = JSON.parse(localStorage.getItem(PLAYLIST_KEY)) || [];
+    } catch {
+      customList = [];
+    }
+    collectionsContainer.querySelectorAll(".custom-playlist-card").forEach((el) => el.remove());
+    customList
+      .slice()
+      .reverse()
+      .forEach((pl) => {
+        const a = document.createElement("a");
+        a.href = pl.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.className = "card custom-playlist-card";
+        const thumb = pl.thumb || getYouTubeThumbnail(pl.url) || "images/playlist-03.jpg";
+        const linkType = getYouTubeVideoId(pl.url) ? "YouTube Video" : "YouTube Playlist";
+        a.innerHTML = `
+          <div class="card-thumb">
+            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(pl.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';">
+            <span class="card-badge">CUSTOM • ${escapeHtml(pl.addedAt)}</span>
+          </div>
+          <div class="card-body">
+            <h3>${escapeHtml(pl.title)}</h3>
+            <span class="muted"><small>Added by link • ${linkType}</small></span>
+          </div>`;
+        collectionsContainer.prepend(a);
+      });
+  }
+
+  if (openPlaylistBtn && playlistDialog) {
+    openPlaylistBtn.addEventListener("click", () => {
+      if (playlistError) playlistError.textContent = "";
+      updatePlaylistPreview();
+      playlistDialog.showModal();
+    });
+    playlistDialog.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => playlistDialog.close());
+    });
+  }
+
+  if (playlistUrlInput) {
+    playlistUrlInput.addEventListener("input", updatePlaylistPreview);
+  }
+
+  if (playlistForm && playlistUrlInput) {
+    playlistForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = playlistUrlInput.value.trim();
+      let parsed;
+      try {
+        parsed = new URL(raw);
+      } catch {
+        if (playlistError) playlistError.textContent = "올바른 URL을 입력해 주세요.";
+        return;
+      }
+      if (!/(youtube\.com|youtu\.be)$/i.test(parsed.hostname.replace(/^www\./, ""))) {
+        if (playlistError) playlistError.textContent = "유튜브(YouTube) 링크만 추가할 수 있습니다.";
+        return;
+      }
+      const listId = parsed.searchParams.get("list") || "Playlist";
+      const videoId = getYouTubeVideoId(raw);
+      let customList = [];
+      try {
+        customList = JSON.parse(localStorage.getItem(PLAYLIST_KEY)) || [];
+      } catch {
+        customList = [];
+      }
+      customList.push({
+        url: raw,
+        title: videoId ? `YouTube Video (${videoId})` : `YouTube Playlist (${listId.slice(0, 14)})`,
+        thumb: getYouTubeThumbnail(raw),
+        addedAt: new Date().toLocaleDateString("vi-VN")
+      });
+      localStorage.setItem(PLAYLIST_KEY, JSON.stringify(customList));
+      playlistUrlInput.value = "";
+      if (playlistPreview) playlistPreview.hidden = true;
+      playlistDialog.close();
+      renderCustomPlaylists();
+    });
+  }
+
+  renderCustomPlaylists();
+
+  function applyViewFilters(viewEl) {
+    if (!viewEl) return;
+    const searchInput = viewEl.querySelector(".tab-search");
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const seasonSelect = viewEl.querySelector("#seasonFilter");
+    const season = seasonSelect ? seasonSelect.value : "all";
+
+    let currentTag = "all";
+    if (viewEl.id === "view-player") currentTag = activePlayerTag;
+    if (viewEl.id === "view-gallery") currentTag = activeGalleryTag;
+
+    viewEl.querySelectorAll(".filterable-item").forEach((el) => {
+      const text = el.textContent.toLowerCase();
+      const itemSeason = el.getAttribute("data-season") || "all";
+      const itemTag = el.getAttribute("data-tag") || "all";
+
+      const matchQuery = !q || text.includes(q);
+      const matchSeason = season === "all" || itemSeason === season;
+      const matchTag = currentTag === "all" || itemTag === currentTag;
+
+      el.style.display = matchQuery && matchSeason && matchTag ? "" : "none";
+    });
+  }
+
+  document.querySelectorAll(".spa-view").forEach((viewEl) => {
+    const searchInput = viewEl.querySelector(".tab-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => applyViewFilters(viewEl));
+    }
+
+    const seasonSelect = viewEl.querySelector("#seasonFilter");
+    if (seasonSelect) {
+      seasonSelect.addEventListener("change", () => applyViewFilters(viewEl));
+    }
+
+    const tagButtons = viewEl.querySelectorAll(".filter-tag-btn");
+    tagButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tagButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const chosen = btn.getAttribute("data-tag") || "all";
+        if (viewEl.id === "view-player") activePlayerTag = chosen;
+        if (viewEl.id === "view-gallery") activeGalleryTag = chosen;
+        applyViewFilters(viewEl);
+      });
+    });
+  });
+
+  document.querySelectorAll("#addFanLinkBtn, .add-fan-link-btn").forEach((addBtn) => {
+    addBtn.addEventListener("click", () => {
+      const title = prompt("Nhập tiêu đề video hoặc bài đăng fan muốn lưu:");
+      if (!title) return;
+      const url = prompt("Nhập đường dẫn (URL YouTube / X):", "https://www.youtube.com/@DplusKIA_LoL") || "#";
+      const trimmedUrl = url.trim();
+      const saved = getSavedItems();
+      saved.unshift({
+        id: "custom-" + Date.now(),
+        title: title.trim(),
+        category: "FAN LINK",
+        url: trimmedUrl,
+        thumb: getYouTubeThumbnail(trimmedUrl),
+        viewTarget: "overview",
+        savedAt: new Date().toLocaleDateString("vi-VN"),
+      });
+      saveItems(saved);
+      renderSavedContainer();
+      // Mở Library để người dùng thấy ngay thumbnail của link vừa thêm
+      switchView("overview", "saved-library");
+    });
+  });
+
+  syncSaveButtons();
+  renderSavedContainer();
+});
+  </script>
+</body>
+</html>
